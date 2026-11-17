@@ -7,6 +7,8 @@ import TrueFocus from "@/components/TrueFocus";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { WhyChooseRevealed } from "@/sections/why-choose-revealed";
 import { staggerContainer, cardReveal } from "@/lib/animation-variants";
+import SpecularButton from "@/components/SpecularButton";
+import { useIsTouch, useNoWebGL2 } from "@/hooks/useIsTouch";
 
 const streams = [
   {
@@ -61,6 +63,8 @@ const streams = [
 export function WhyChooseSection() {
   const [isOpen, setIsOpen] = useState(false);
   const scrollPosRef = useRef<number>(0);
+  const isTouch = useIsTouch();
+  const noWebGL2 = useNoWebGL2();
 
   const handleOpen = () => {
     if (typeof window !== "undefined") {
@@ -120,13 +124,6 @@ export function WhyChooseSection() {
                 pauseBetweenAnimations={1.5}
               />
             </StitchHeading>
-            <p
-              className="mt-6 text-warm-brown/65 text-base md:text-lg max-w-2xl mx-auto leading-relaxed"
-              style={{ fontFamily: "var(--font-inter)" }}
-            >
-              From schools to hospitals, corporate offices to industrial workplaces — 
-              Tanish has been trusted by diverse organisations for over five decades.
-            </p>
           </ScrollReveal>
 
           {/* Streams grid */}
@@ -172,37 +169,49 @@ export function WhyChooseSection() {
           </motion.div>
 
           {/* Explore button */}
-          <ScrollReveal className="mt-12 flex justify-center">
-            <button
-              type="button"
+          <ScrollReveal className="mt-12 flex justify-center" style={{ padding: "24px" }}>
+            <SpecularButton
+              size="lg"
+              radius={9999}
+              tint="#ffffff"
+              tintOpacity={0.08}
+              textColor="#7A3B3E"
+              lineColor="#B8960C"
+              baseColor="#D9C38A"
+              intensity={1.4}
+              idleIntensity={isTouch ? 0.6 : 0.35}
+              shineSize={10}
+              shineFade={34}
+              thickness={1.2}
+              glow={1}
+              followMouse={!isTouch}
+              autoAnimate={isTouch}
+              speed={0.5}
+              proximity={250}
               onClick={handleOpen}
-              className="group flex items-center gap-3 px-8 py-3.5 rounded-full border transition-all duration-300 hover:scale-105 hover:shadow-lg cursor-pointer"
+              className="group cursor-pointer font-semibold uppercase tracking-[0.2em] transition-all duration-300 hover:scale-105"
               style={{
-                borderColor: "rgba(122,59,62,0.35)",
-                background: "rgba(122,59,62,0.06)",
+                fontFamily: "var(--font-inter)",
+                fontSize: "0.875rem",
+                ...(noWebGL2 ? { border: "1px solid #D9C38A" } : {}),
               }}
             >
-              <span
-                className="text-sm tracking-[0.2em] uppercase font-semibold text-muted-maroon transition-colors group-hover:text-warm-brown"
-                style={{ fontFamily: "var(--font-inter)" }}
-              >
-                Explore All Sectors
-              </span>
+              Explore All Sectors
               <svg
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#7A3B3E"
+                stroke="currentColor"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="transition-transform group-hover:translate-x-1"
+                className="transition-transform group-hover:translate-x-1 ml-1"
               >
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
               </svg>
-            </button>
+            </SpecularButton>
           </ScrollReveal>
         </div>
       </div>

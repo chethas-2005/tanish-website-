@@ -7,6 +7,8 @@ import TrueFocus from "@/components/TrueFocus";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { ProcessRevealed } from "@/sections/process-revealed";
 import { staggerContainer, cardReveal } from "@/lib/animation-variants";
+import SpecularButton from "@/components/SpecularButton";
+import { useIsTouch, useNoWebGL2 } from "@/hooks/useIsTouch";
 
 const processSteps = [
   {
@@ -83,6 +85,8 @@ const processSteps = [
 export function OurProcessSection() {
   const [isOpen, setIsOpen] = useState(false);
   const scrollPosRef = useRef<number>(0);
+  const isTouch = useIsTouch();
+  const noWebGL2 = useNoWebGL2();
 
   const handleOpen = () => {
     if (typeof window !== "undefined") {
@@ -169,10 +173,13 @@ export function OurProcessSection() {
                   borderColor: "rgba(92,61,46,0.15)",
                 }}
               >
-                {/* Step number — large ghost */}
+                {/* Step number — vintage letterpress / stamped numeral */}
                 <span
-                  className="absolute top-3 right-3 text-5xl font-bold text-warm-brown/[0.06] leading-none select-none"
-                  style={{ fontFamily: "var(--font-playfair)" }}
+                  className="absolute top-3 right-3 text-[3.25rem] font-bold text-[#B8960C]/40 group-hover:text-[#B8960C]/65 transition-colors duration-300 leading-none select-none pointer-events-none"
+                  style={{
+                    fontFamily: "var(--font-playfair)",
+                    textShadow: "1px 1px 0px rgba(255,255,255,0.85), -0.5px -0.5px 0px rgba(92,61,46,0.25)",
+                  }}
                   aria-hidden="true"
                 >
                   {step.number}
@@ -240,37 +247,49 @@ export function OurProcessSection() {
           </ScrollReveal>
 
           {/* Explore button */}
-          <ScrollReveal className="mt-8 flex justify-center">
-            <button
-              type="button"
+          <ScrollReveal className="mt-8 flex justify-center" style={{ padding: "24px" }}>
+            <SpecularButton
+              size="lg"
+              radius={9999}
+              tint="#ffffff"
+              tintOpacity={0.08}
+              textColor="#5C3D2E"
+              lineColor="#B8960C"
+              baseColor="#D9C38A"
+              intensity={1.4}
+              idleIntensity={isTouch ? 0.6 : 0.35}
+              shineSize={10}
+              shineFade={34}
+              thickness={1.2}
+              glow={1}
+              followMouse={!isTouch}
+              autoAnimate={isTouch}
+              speed={0.5}
+              proximity={250}
               onClick={handleOpen}
-              className="group flex items-center gap-3 px-8 py-3.5 rounded-full border transition-all duration-300 hover:scale-105 hover:shadow-lg cursor-pointer"
+              className="group cursor-pointer font-semibold uppercase tracking-[0.2em] transition-all duration-300 hover:scale-105"
               style={{
-                borderColor: "rgba(92,61,46,0.35)",
-                background: "rgba(92,61,46,0.06)",
+                fontFamily: "var(--font-inter)",
+                fontSize: "0.875rem",
+                ...(noWebGL2 ? { border: "1px solid #D9C38A" } : {}),
               }}
             >
-              <span
-                className="text-sm tracking-[0.2em] uppercase font-semibold text-warm-brown transition-colors group-hover:text-dark-linen"
-                style={{ fontFamily: "var(--font-inter)" }}
-              >
-                Explore Our Process
-              </span>
+              Explore Our Process
               <svg
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#5C3D2E"
+                stroke="currentColor"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="transition-transform group-hover:translate-x-1"
+                className="transition-transform group-hover:translate-x-1 ml-1"
               >
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
               </svg>
-            </button>
+            </SpecularButton>
           </ScrollReveal>
         </div>
       </div>

@@ -89,18 +89,23 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.3, duration: 0.8, ease: "easeOut" }}
         >
-          &ldquo;Uniforms, Tailored for Every Individual.&rdquo;
+          &ldquo;Uniforms That Define Your Identity.&rdquo;
         </motion.h2>
 
-        <motion.p
-          className="text-dark-linen/90 text-sm md:text-base font-normal max-w-xl mx-auto leading-relaxed"
+        <motion.div
+          className="text-dark-linen/90 max-w-2xl mx-auto space-y-2 text-center"
           style={{ fontFamily: "var(--font-inter)" }}
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5, duration: 0.8, ease: "easeOut" }}
         >
-          From bulk orders to individual measurements, Tanish delivers professionally tailored uniforms designed for the people who wear them.
-        </motion.p>
+          <p className="text-sm md:text-base font-semibold text-warm-brown tracking-wide">
+            Custom Uniform Manufacturing for Schools, Corporates &amp; Organizations.
+          </p>
+          <p className="text-sm md:text-base font-medium text-dark-linen/95 leading-relaxed">
+            Every organization has an identity. We help you wear it with confidence.
+          </p>
+        </motion.div>
       </div>
 
       {/* ─── Scroll Indicator ─── */}

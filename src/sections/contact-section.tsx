@@ -1,19 +1,20 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Button } from "@/components/ui/button";
+import SpecularButton from "@/components/SpecularButton";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import TrueFocus from "@/components/TrueFocus";
 import { staggerContainer, cardReveal } from "@/lib/animation-variants";
 import { useState } from "react";
+import { useIsTouch, useNoWebGL2 } from "@/hooks/useIsTouch";
 import { toast } from "sonner";
 
 const contactInfo = [
   {
     icon: (
-      <svg width="26" height="26" viewBox="0 0 20 20" fill="none">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
         <path d="M10 2 C6.686 2 4 4.686 4 8 C4 12.5 10 18 10 18 C10 18 16 12.5 16 8 C16 4.686 13.314 2 10 2Z"
           stroke="#B8960C" strokeWidth="1.6" fill="rgba(184,150,12,0.18)" />
         <circle cx="10" cy="8" r="2" stroke="#B8960C" strokeWidth="1.5" />
@@ -24,27 +25,29 @@ const contactInfo = [
   },
   {
     icon: (
-      <svg width="26" height="26" viewBox="0 0 20 20" fill="none">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
         <path d="M3 5 C3 4 4 3 5 3 L7 3 L9 7 L7.5 8.5 C8.5 10.5 9.5 11.5 11.5 12.5 L13 11 L17 13 L17 15 C17 16 16 17 15 17 C8 17 3 12 3 5Z"
           stroke="#B8960C" strokeWidth="1.6" fill="rgba(184,150,12,0.18)" />
       </svg>
     ),
     label: "Phone",
     value: "+91 90929 42226",
+    href: "tel:+919092942226",
   },
   {
     icon: (
-      <svg width="26" height="26" viewBox="0 0 20 20" fill="none">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
         <rect x="2" y="4" width="16" height="12" rx="2" stroke="#B8960C" strokeWidth="1.6" fill="rgba(184,150,12,0.18)" />
         <path d="M2 7 L10 12 L18 7" stroke="#B8960C" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     ),
     label: "Email",
     value: "tanishuniform@gmail.com",
+    href: "mailto:tanishuniform@gmail.com?subject=Enquiry%20from%20Website",
   },
   {
     icon: (
-      <svg width="26" height="26" viewBox="0 0 20 20" fill="none">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
         <circle cx="10" cy="10" r="7" stroke="#B8960C" strokeWidth="1.6" fill="rgba(184,150,12,0.18)" />
         <path d="M10 6 L10 10 L13 13" stroke="#B8960C" strokeWidth="1.6" strokeLinecap="round" />
       </svg>
@@ -55,12 +58,14 @@ const contactInfo = [
 ];
 
 /**
- * Section 6 — Contact. Simple fade-in only, no cloth reveal.
- * Placeholder form fields (Name, Phone, Service Needed, Message).
- * Static contact info display.
+ * Section 6 — Contact.
+ * Fits cleanly within one screen (100dvh) on desktop displays with zero vertical scrolling,
+ * while maintaining natural scroll and layout flow on mobile/tablet.
  */
 export function ContactSection() {
   const [loading, setLoading] = useState(false);
+  const isTouch = useIsTouch();
+  const noWebGL2 = useNoWebGL2();
   const [formData, setFormData] = useState({
     name: "",
     organisation: "",
@@ -118,7 +123,7 @@ Message: ${formData.message}`;
   return (
     <section
       id="contact"
-      className="relative min-h-screen flex flex-col justify-center py-16 md:py-24 lg:py-28 px-6 sm:px-8 lg:px-12 overflow-hidden section-bg"
+      className="relative min-h-screen lg:h-screen lg:min-h-[100dvh] lg:max-h-[100dvh] flex flex-col justify-between py-12 md:py-16 lg:py-6 px-6 sm:px-8 lg:px-12 overflow-hidden section-bg"
       aria-label="Contact Tanish"
     >
 
@@ -126,23 +131,23 @@ Message: ${formData.message}`;
       <div className="absolute top-0 left-0 right-0 h-px" aria-hidden="true"
         style={{ background: "linear-gradient(to right, transparent, rgba(184,150,12,0.4), transparent)" }} />
 
-      <div className="relative z-10 max-w-6xl mx-auto w-full">
+      <div className="relative z-10 max-w-6xl mx-auto w-full flex-1 flex flex-col justify-center">
         {/* Section header */}
-        <ScrollReveal className="text-center mb-12 md:mb-16">
-          <div className="flex items-center justify-center gap-4 mb-3.5">
-            <span className="block w-12 h-px bg-gold/50" />
+        <ScrollReveal className="text-center mb-5 lg:mb-5">
+          <div className="flex items-center justify-center gap-3 mb-1.5 lg:mb-2">
+            <span className="block w-10 h-px bg-gold/50" />
             <span
-              className="text-sm font-semibold tracking-[0.3em] uppercase text-warm-brown"
+              className="text-xs font-semibold tracking-[0.3em] uppercase text-warm-brown"
               style={{ fontFamily: "var(--font-inter)" }}
             >
               Get in Touch
             </span>
-            <span className="block w-12 h-px bg-gold/50" />
+            <span className="block w-10 h-px bg-gold/50" />
           </div>
 
           <h2
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-dark-linen leading-tight mb-4"
-            style={{ fontFamily: "var(--font-playfair)" }}
+            className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-dark-linen leading-tight mb-1.5 lg:mb-2"
+            style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(24px, 3vw, 36px)" }}
           >
             <span className="stitch-underline stitch-underline-maroon">
               <TrueFocus
@@ -154,11 +159,12 @@ Message: ${formData.message}`;
                 glowColor="rgba(139, 48, 46, 0.14)"
                 animationDuration={0.6}
                 pauseBetweenAnimations={1.5}
+                fontSize="inherit"
               />
             </span>
           </h2>
           <p
-            className="text-dark-linen/90 text-base md:text-lg lg:text-[19px] max-w-2xl mx-auto leading-relaxed"
+            className="text-dark-linen/85 text-xs sm:text-sm lg:text-[14px] max-w-xl mx-auto leading-relaxed"
             style={{ fontFamily: "var(--font-inter)" }}
           >
             Ready to dress your team in Tanish quality? Share your requirements
@@ -167,20 +173,20 @@ Message: ${formData.message}`;
         </ScrollReveal>
 
         {/* Two-column layout: form + info */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
 
           {/* ─── Contact Form ─── */}
           <ScrollReveal className="lg:col-span-7">
             <form
-              className="space-y-6 sm:space-y-7"
+              className="space-y-3.5 lg:space-y-3.5"
               onSubmit={handleSubmit}
               aria-label="Contact form"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-                <div className="space-y-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                <div className="space-y-1">
                   <label
                     htmlFor="contact-name"
-                    className="block text-[13px] sm:text-sm font-semibold tracking-wider uppercase text-dark-linen/95"
+                    className="block text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-dark-linen/90"
                     style={{ fontFamily: "var(--font-inter)" }}
                   >
                     Your Name
@@ -192,17 +198,17 @@ Message: ${formData.message}`;
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     required
                     placeholder="e.g. Rajan Subramaniam"
-                    className="h-14 px-4 py-3.5 text-base rounded-lg border-[1.5px] border-dark-linen/40 text-dark-linen placeholder:text-dark-linen/60 focus:border-gold focus:ring-4 focus:ring-gold/20 shadow-sm transition-all duration-200"
+                    className="h-10 sm:h-10.5 px-3.5 text-xs sm:text-sm rounded-lg border border-dark-linen/35 text-dark-linen placeholder:text-dark-linen/50 focus:border-gold focus:ring-2 focus:ring-gold/20 shadow-xs transition-all duration-200"
                     style={{
-                      background: "rgba(255, 255, 255, 0.65)",
+                      background: "rgba(255, 255, 255, 0.7)",
                       fontFamily: "var(--font-inter)",
                     }}
                   />
                 </div>
-                <div className="space-y-2.5">
+                <div className="space-y-1">
                   <label
                     htmlFor="contact-organisation"
-                    className="block text-[13px] sm:text-sm font-semibold tracking-wider uppercase text-dark-linen/95"
+                    className="block text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-dark-linen/90"
                     style={{ fontFamily: "var(--font-inter)" }}
                   >
                     Organisation
@@ -213,20 +219,20 @@ Message: ${formData.message}`;
                     value={formData.organisation}
                     onChange={(e) => setFormData({ ...formData, organisation: e.target.value })}
                     placeholder="e.g. ABC Public School"
-                    className="h-14 px-4 py-3.5 text-base rounded-lg border-[1.5px] border-dark-linen/40 text-dark-linen placeholder:text-dark-linen/60 focus:border-gold focus:ring-4 focus:ring-gold/20 shadow-sm transition-all duration-200"
+                    className="h-10 sm:h-10.5 px-3.5 text-xs sm:text-sm rounded-lg border border-dark-linen/35 text-dark-linen placeholder:text-dark-linen/50 focus:border-gold focus:ring-2 focus:ring-gold/20 shadow-xs transition-all duration-200"
                     style={{
-                      background: "rgba(255, 255, 255, 0.65)",
+                      background: "rgba(255, 255, 255, 0.7)",
                       fontFamily: "var(--font-inter)",
                     }}
                   />
                 </div>
               </div>
               
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-                <div className="space-y-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                <div className="space-y-1">
                   <label
                     htmlFor="contact-phone"
-                    className="block text-[13px] sm:text-sm font-semibold tracking-wider uppercase text-dark-linen/95"
+                    className="block text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-dark-linen/90"
                     style={{ fontFamily: "var(--font-inter)" }}
                   >
                     Phone Number
@@ -238,41 +244,40 @@ Message: ${formData.message}`;
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     required
                     placeholder="+91 90929 42226"
-                    className="h-14 px-4 py-3.5 text-base rounded-lg border-[1.5px] border-dark-linen/40 text-dark-linen placeholder:text-dark-linen/60 focus:border-gold focus:ring-4 focus:ring-gold/20 shadow-sm transition-all duration-200"
+                    className="h-10 sm:h-10.5 px-3.5 text-xs sm:text-sm rounded-lg border border-dark-linen/35 text-dark-linen placeholder:text-dark-linen/50 focus:border-gold focus:ring-2 focus:ring-gold/20 shadow-xs transition-all duration-200"
                     style={{
-                      background: "rgba(255, 255, 255, 0.65)",
+                      background: "rgba(255, 255, 255, 0.7)",
+                      fontFamily: "var(--font-inter)",
+                    }}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label
+                    htmlFor="contact-service"
+                    className="block text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-dark-linen/90"
+                    style={{ fontFamily: "var(--font-inter)" }}
+                  >
+                    Service Needed
+                  </label>
+                  <Input
+                    id="contact-service"
+                    type="text"
+                    value={formData.service_needed}
+                    onChange={(e) => setFormData({ ...formData, service_needed: e.target.value })}
+                    placeholder="e.g. School Uniforms, Corporate Shirts…"
+                    className="h-10 sm:h-10.5 px-3.5 text-xs sm:text-sm rounded-lg border border-dark-linen/35 text-dark-linen placeholder:text-dark-linen/50 focus:border-gold focus:ring-2 focus:ring-gold/20 shadow-xs transition-all duration-200"
+                    style={{
+                      background: "rgba(255, 255, 255, 0.7)",
                       fontFamily: "var(--font-inter)",
                     }}
                   />
                 </div>
               </div>
 
-              <div className="space-y-2.5">
-                <label
-                  htmlFor="contact-service"
-                  className="block text-[13px] sm:text-sm font-semibold tracking-wider uppercase text-dark-linen/95"
-                  style={{ fontFamily: "var(--font-inter)" }}
-                >
-                  Service Needed
-                </label>
-                <Input
-                  id="contact-service"
-                  type="text"
-                  value={formData.service_needed}
-                  onChange={(e) => setFormData({ ...formData, service_needed: e.target.value })}
-                  placeholder="e.g. School Uniforms, Corporate Shirts, Hospital Scrubs…"
-                  className="h-14 px-4 py-3.5 text-base rounded-lg border-[1.5px] border-dark-linen/40 text-dark-linen placeholder:text-dark-linen/60 focus:border-gold focus:ring-4 focus:ring-gold/20 shadow-sm transition-all duration-200"
-                  style={{
-                    background: "rgba(255, 255, 255, 0.65)",
-                    fontFamily: "var(--font-inter)",
-                  }}
-                />
-              </div>
-
-              <div className="space-y-2.5">
+              <div className="space-y-1">
                 <label
                   htmlFor="contact-message"
-                  className="block text-[13px] sm:text-sm font-semibold tracking-wider uppercase text-dark-linen/95"
+                  className="block text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-dark-linen/90"
                   style={{ fontFamily: "var(--font-inter)" }}
                 >
                   Message
@@ -283,139 +288,179 @@ Message: ${formData.message}`;
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   required
                   placeholder="Tell us about your order requirements — quantity, sizes, timeline, budget range…"
-                  rows={5}
-                  className="min-h-[165px] px-4 py-3.5 text-base rounded-lg border-[1.5px] border-dark-linen/40 text-dark-linen placeholder:text-dark-linen/60 focus:border-gold focus:ring-4 focus:ring-gold/20 shadow-sm resize-none transition-all duration-200"
+                  rows={3}
+                  className="min-h-[85px] lg:min-h-[90px] h-20 lg:h-22 px-3.5 py-2 text-xs sm:text-sm rounded-lg border border-dark-linen/35 text-dark-linen placeholder:text-dark-linen/50 focus:border-gold focus:ring-2 focus:ring-gold/20 shadow-xs resize-none transition-all duration-200"
                   style={{
-                    background: "rgba(255, 255, 255, 0.65)",
+                    background: "rgba(255, 255, 255, 0.7)",
                     fontFamily: "var(--font-inter)",
                   }}
                 />
               </div>
 
               {/* Stitch decoration */}
-              <div className="flex items-center gap-2 pt-1" aria-hidden="true">
+              <div className="flex items-center gap-1.5 pt-0.5" aria-hidden="true">
                 {Array.from({ length: 11 }).map((_, i) => (
                   <span
                     key={i}
                     className="block h-px rounded-full bg-gold/40"
-                    style={{ width: i % 2 === 0 ? 14 : 6 }}
+                    style={{ width: i % 2 === 0 ? 12 : 5 }}
                   />
                 ))}
               </div>
 
-              <Button
+              <SpecularButton
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto h-13 sm:h-14 px-10 sm:px-12 py-3.5 text-sm sm:text-base tracking-widest uppercase font-semibold rounded-lg shadow-md hover:shadow-xl hover:brightness-105 active:scale-[0.99] transition-all duration-200 disabled:opacity-50"
+                size="lg"
+                radius={9999}
+                tint="#ffffff"
+                tintOpacity={0.08}
+                textColor="#3A2F28"
+                lineColor="#FFF7EC"
+                baseColor="#EDE0C0"
+                intensity={1.4}
+                idleIntensity={isTouch ? 0.6 : 0.35}
+                shineSize={10}
+                shineFade={34}
+                thickness={1.2}
+                glow={1}
+                followMouse={!isTouch}
+                autoAnimate={isTouch}
+                speed={0.5}
+                proximity={250}
+                className="w-full sm:w-auto cursor-pointer font-semibold uppercase tracking-widest transition-all duration-200 hover:brightness-105 active:scale-[0.99] disabled:opacity-50"
                 style={{
+                  fontFamily: "var(--font-inter)",
+                  fontSize: "0.75rem",
                   background: "linear-gradient(135deg, #B8960C, #D4B44A)",
                   color: "#3A2F28",
-                  fontFamily: "var(--font-inter)",
-                  boxShadow: "0 4px 14px 0 rgba(184, 150, 12, 0.28)",
+                  boxShadow: "0 2px 10px 0 rgba(184, 150, 12, 0.25)",
+                  padding: "0.5rem 2.5rem",
+                  minHeight: "2.75rem",
+                  ...(noWebGL2 ? { border: "1px solid #EDE0C0" } : {}),
                 }}
               >
                 {loading ? "Sending..." : "Request a Quote"}
-              </Button>
+              </SpecularButton>
             </form>
           </ScrollReveal>
 
           {/* ─── Contact Info ─── */}
           <motion.div
-            className="lg:col-span-5 flex flex-col gap-7 sm:gap-8 pt-4 lg:pt-2"
+            className="lg:col-span-5 flex flex-col gap-4 sm:gap-4.5 pt-1 lg:pt-0"
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
           >
-            {contactInfo.map((info, i) => (
-              <motion.div
-                key={i}
-                variants={cardReveal}
-                className="flex items-start gap-4 sm:gap-5"
-              >
-                <div
-                  className="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center border border-gold/30 shadow-sm"
-                  style={{ background: "rgba(184,150,12,0.14)" }}
+            {contactInfo.map((info, i) => {
+              const content = (
+                <>
+                  <div
+                    className="flex-shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-lg flex items-center justify-center border border-gold/30 shadow-xs transition-transform duration-200 group-hover:scale-105"
+                    style={{ background: "rgba(184,150,12,0.14)" }}
+                  >
+                    {info.icon}
+                  </div>
+                  <div>
+                    <p
+                      className="text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-warm-brown mb-0.5"
+                      style={{ fontFamily: "var(--font-inter)" }}
+                    >
+                      {info.label}
+                    </p>
+                    <p
+                      className="text-xs sm:text-sm text-dark-linen leading-snug font-normal whitespace-pre-line group-hover:text-warm-brown transition-colors duration-200 no-underline"
+                      style={{ fontFamily: "var(--font-inter)" }}
+                    >
+                      {info.value}
+                    </p>
+                  </div>
+                </>
+              );
+
+              return (
+                <motion.div
+                  key={i}
+                  variants={cardReveal}
                 >
-                  {info.icon}
-                </div>
-                <div>
-                  <p
-                    className="text-xs sm:text-[13px] font-semibold tracking-widest uppercase text-warm-brown mb-1"
-                    style={{ fontFamily: "var(--font-inter)" }}
-                  >
-                    {info.label}
-                  </p>
-                  <p
-                    className="text-base sm:text-[17px] text-dark-linen leading-[1.65] font-normal whitespace-pre-line"
-                    style={{ fontFamily: "var(--font-inter)" }}
-                  >
-                    {info.value}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+                  {info.href ? (
+                    <a
+                      href={info.href}
+                      className="flex items-start gap-3 sm:gap-3.5 group cursor-pointer no-underline text-inherit"
+                      style={{ textDecoration: "none", color: "inherit" }}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div className="flex items-start gap-3 sm:gap-3.5">
+                      {content}
+                    </div>
+                  )}
+                </motion.div>
+              );
+            })}
 
             {/* Divider */}
-            <div className="h-px my-1" style={{ background: "rgba(184,150,12,0.25)" }} />
+            <div className="h-px my-0.5" style={{ background: "rgba(184,150,12,0.22)" }} />
           </motion.div>
         </div>
-
-        {/* Footer strip: brand text marquee animation */}
-        <ScrollReveal
-          className="mt-14 pt-6 border-t-2 overflow-hidden footer-marquee-container"
-          style={{ borderColor: "rgba(155,28,39,0.35)", fontFamily: "var(--font-inter)" }}
-        >
-          <div className="footer-marquee-track text-sm">
-            {/* Primary Track Item */}
-            <div className="flex items-center gap-x-5 px-6 whitespace-nowrap text-[#9B1C27] flex-shrink-0">
-              <span
-                className="text-lg font-black text-[#9B1C27] tracking-wide"
-                style={{ fontFamily: "var(--font-playfair)", fontStyle: "italic" }}
-              >
-                Tanish Uniforms
-              </span>
-              <span className="text-[#9B1C27] font-black text-base opacity-70">·</span>
-              <span className="font-extrabold text-[#9B1C27] text-xs sm:text-sm tracking-wide">
-                Uniform Manufacturing &amp; Custom Stitching
-              </span>
-              <span className="text-[#9B1C27] font-black text-base opacity-70">·</span>
-              <span className="font-bold text-[#9B1C27] text-xs sm:text-sm tracking-wide">
-                Established 1969 · Coimbatore, Tamil Nadu
-              </span>
-              <span className="text-[#9B1C27] font-black text-base opacity-70">·</span>
-              <span className="text-[#9B1C27] font-extrabold text-xs tracking-wider">
-                &copy; {new Date().getFullYear()} Tanish Uniforms. All rights reserved.
-              </span>
-            </div>
-
-            {/* Duplicated Track Item for Seamless Continuous Loop */}
-            <div
-              className="flex items-center gap-x-5 px-6 whitespace-nowrap text-[#9B1C27] flex-shrink-0"
-              aria-hidden="true"
-            >
-              <span
-                className="text-lg font-black text-[#9B1C27] tracking-wide"
-                style={{ fontFamily: "var(--font-playfair)", fontStyle: "italic" }}
-              >
-                Tanish Uniforms
-              </span>
-              <span className="text-[#9B1C27] font-black text-base opacity-70">·</span>
-              <span className="font-extrabold text-[#9B1C27] text-xs sm:text-sm tracking-wide">
-                Uniform Manufacturing &amp; Custom Stitching
-              </span>
-              <span className="text-[#9B1C27] font-black text-base opacity-70">·</span>
-              <span className="font-bold text-[#9B1C27] text-xs sm:text-sm tracking-wide">
-                Established 1969 · Coimbatore, Tamil Nadu
-              </span>
-              <span className="text-[#9B1C27] font-black text-base opacity-70">·</span>
-              <span className="text-[#9B1C27] font-extrabold text-xs tracking-wider">
-                &copy; {new Date().getFullYear()} Tanish Uniforms. All rights reserved.
-              </span>
-            </div>
-          </div>
-        </ScrollReveal>
       </div>
+
+      {/* Footer strip: brand text marquee animation */}
+      <ScrollReveal
+        className="mt-3 lg:mt-2 pt-2.5 pb-1 border-t overflow-hidden footer-marquee-container flex-shrink-0"
+        style={{ borderColor: "rgba(155,28,39,0.3)", fontFamily: "var(--font-inter)" }}
+      >
+        <div className="footer-marquee-track text-xs sm:text-xs">
+          {/* Primary Track Item */}
+          <div className="flex items-center gap-x-5 px-6 whitespace-nowrap text-[#9B1C27] flex-shrink-0">
+            <span
+              className="text-base font-black text-[#9B1C27] tracking-wide"
+              style={{ fontFamily: "var(--font-playfair)", fontStyle: "italic" }}
+            >
+              Tanish Uniforms
+            </span>
+            <span className="text-[#9B1C27] font-black text-sm opacity-70">·</span>
+            <span className="font-extrabold text-[#9B1C27] text-xs tracking-wide">
+              Uniform Manufacturing &amp; Custom Stitching
+            </span>
+            <span className="text-[#9B1C27] font-black text-sm opacity-70">·</span>
+            <span className="font-bold text-[#9B1C27] text-xs tracking-wide">
+              Established 1969 · Coimbatore, Tamil Nadu
+            </span>
+            <span className="text-[#9B1C27] font-black text-sm opacity-70">·</span>
+            <span className="text-[#9B1C27] font-extrabold text-xs tracking-wider">
+              &copy; {new Date().getFullYear()} Tanish Uniforms. All rights reserved.
+            </span>
+          </div>
+
+          {/* Duplicated Track Item for Seamless Continuous Loop */}
+          <div
+            className="flex items-center gap-x-5 px-6 whitespace-nowrap text-[#9B1C27] flex-shrink-0"
+            aria-hidden="true"
+          >
+            <span
+              className="text-base font-black text-[#9B1C27] tracking-wide"
+              style={{ fontFamily: "var(--font-playfair)", fontStyle: "italic" }}
+            >
+              Tanish Uniforms
+            </span>
+            <span className="text-[#9B1C27] font-black text-sm opacity-70">·</span>
+            <span className="font-extrabold text-[#9B1C27] text-xs tracking-wide">
+              Uniform Manufacturing &amp; Custom Stitching
+            </span>
+            <span className="text-[#9B1C27] font-black text-sm opacity-70">·</span>
+            <span className="font-bold text-[#9B1C27] text-xs tracking-wide">
+              Established 1969 · Coimbatore, Tamil Nadu
+            </span>
+            <span className="text-[#9B1C27] font-black text-sm opacity-70">·</span>
+            <span className="text-[#9B1C27] font-extrabold text-xs tracking-wider">
+              &copy; {new Date().getFullYear()} Tanish Uniforms. All rights reserved.
+            </span>
+          </div>
+        </div>
+      </ScrollReveal>
     </section>
   );
 }

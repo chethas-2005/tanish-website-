@@ -5,7 +5,6 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import TrueFocus from "@/components/TrueFocus";
 import { cardReveal } from "@/lib/animation-variants";
 import { CardContainer, CardBody, CardItem } from "@/components/ui/3d-card";
-import PaperCrumple from "@/components/ui/PaperCrumple";
 
 const sectors = [
   {
@@ -115,27 +114,15 @@ export function WhyChooseRevealed() {
                     boxShadow: "0 8px 24px rgba(58, 47, 40, 0.08)",
                   }}
                 >
-                  {/* Image Area with Paper Crumple Effect */}
+                  {/* Image Area */}
                   <CardItem translateZ="100" className="w-full">
-                    <div className="w-full aspect-[4/3] overflow-hidden">
+                    <div className="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
                       {sector.image ? (
-                        <PaperCrumple
+                        <img
                           src={sector.image}
                           alt={sector.title}
-                          width={400}
-                          height={300}
-                          sceneHeight={300}
-                          paperColor="#3A2F28"
-                          crumpleAmount={0.75}
-                          crumpleDuration={0.6}
-                          releaseDuration={0.5}
-                          releaseBehavior="restore"
-                          foldCount={5}
-                          foldSharpness={0.5}
-                          wrinkleDepth={0.6}
-                          shadow={true}
-                          shadowOpacity={0.15}
-                          className="w-full h-full"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover/card:scale-105"
+                          loading="lazy"
                         />
                       ) : (
                         <div
