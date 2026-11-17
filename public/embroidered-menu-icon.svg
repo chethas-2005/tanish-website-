@@ -1,0 +1,82 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Circular embroidered border -->
+  <defs>
+    <!-- Filter for thread texture -->
+    <filter id="threadTexture" x="-50%" y="-50%" width="200%" height="200%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    
+    <!-- Shadow for depth -->
+    <filter id="embroideryDepth">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.5"/>
+      <feOffset dx="0.5" dy="0.8" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.4"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Outer circular stitched border -->
+  <circle cx="32" cy="32" r="28" stroke="#9B1C27" stroke-width="2.5" fill="none" 
+          stroke-dasharray="3,2" opacity="0.9" filter="url(#embroideryDepth)"/>
+  
+  <!-- Inner decorative circle -->
+  <circle cx="32" cy="32" r="25" stroke="#B82434" stroke-width="1.2" fill="none" 
+          stroke-dasharray="2,3" opacity="0.6"/>
+  
+  <!-- Top embroidered line with texture -->
+  <g filter="url(#threadTexture)">
+    <!-- Main thread -->
+    <line x1="18" y1="23" x2="46" y2="23" stroke="#9B1C27" stroke-width="2.8" 
+          stroke-linecap="round" opacity="0.95"/>
+    <!-- Highlight thread for dimension -->
+    <line x1="18" y1="22.5" x2="46" y2="22.5" stroke="#C52A3A" stroke-width="1" 
+          stroke-linecap="round" opacity="0.5"/>
+    <!-- Shadow thread for depth -->
+    <line x1="18.5" y1="23.8" x2="46.5" y2="23.8" stroke="#6B1219" stroke-width="1" 
+          stroke-linecap="round" opacity="0.3"/>
+  </g>
+  
+  <!-- Middle embroidered line with texture -->
+  <g filter="url(#threadTexture)">
+    <!-- Main thread -->
+    <line x1="18" y1="32" x2="46" y2="32" stroke="#9B1C27" stroke-width="2.8" 
+          stroke-linecap="round" opacity="0.95"/>
+    <!-- Highlight thread for dimension -->
+    <line x1="18" y1="31.5" x2="46" y2="31.5" stroke="#C52A3A" stroke-width="1" 
+          stroke-linecap="round" opacity="0.5"/>
+    <!-- Shadow thread for depth -->
+    <line x1="18.5" y1="32.8" x2="46.5" y2="32.8" stroke="#6B1219" stroke-width="1" 
+          stroke-linecap="round" opacity="0.3"/>
+  </g>
+  
+  <!-- Bottom embroidered line with texture -->
+  <g filter="url(#threadTexture)">
+    <!-- Main thread -->
+    <line x1="18" y1="41" x2="46" y2="41" stroke="#9B1C27" stroke-width="2.8" 
+          stroke-linecap="round" opacity="0.95"/>
+    <!-- Highlight thread for dimension -->
+    <line x1="18" y1="40.5" x2="46" y2="40.5" stroke="#C52A3A" stroke-width="1" 
+          stroke-linecap="round" opacity="0.5"/>
+    <!-- Shadow thread for depth -->
+    <line x1="18.5" y1="41.8" x2="46.5" y2="41.8" stroke="#6B1219" stroke-width="1" 
+          stroke-linecap="round" opacity="0.3"/>
+  </g>
+  
+  <!-- Decorative stitch marks around the circle -->
+  <g opacity="0.7">
+    <circle cx="32" cy="4" r="0.8" fill="#9B1C27"/>
+    <circle cx="60" cy="32" r="0.8" fill="#9B1C27"/>
+    <circle cx="32" cy="60" r="0.8" fill="#9B1C27"/>
+    <circle cx="4" cy="32" r="0.8" fill="#9B1C27"/>
+    <circle cx="50" cy="14" r="0.6" fill="#9B1C27"/>
+    <circle cx="50" cy="50" r="0.6" fill="#9B1C27"/>
+    <circle cx="14" cy="50" r="0.6" fill="#9B1C27"/>
+    <circle cx="14" cy="14" r="0.6" fill="#9B1C27"/>
+  </g>
+</svg>

@@ -1,0 +1,264 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Tanish Heritage Palette ─── */
+:root {
+  /* Brand colors */
+  --cream: #F5F0E8;
+  --parchment: #EDE5D8;
+  --warm-brown: #5C3D2E;
+  --dark-linen: #3A2F28;
+  --muted-maroon: #7A3B3E;
+  --gold: #B8960C;
+  --gold-light: #D4B44A;
+  --soft-taupe: #A89583;
+
+  /* Font Families */
+  --font-abril: 'Abril Fatface', serif;
+  --font-playfair: 'Playfair Display', serif;
+  --font-lora: 'Lora', serif;
+
+  /* shadcn overrides — warm heritage theme */
+  --background: #F5F0E8;
+  --foreground: #3A2F28;
+  --card: #EDE5D8;
+  --card-foreground: #3A2F28;
+  --popover: #EDE5D8;
+  --popover-foreground: #3A2F28;
+  --primary: #5C3D2E;
+  --primary-foreground: #F5F0E8;
+  --secondary: #EDE5D8;
+  --secondary-foreground: #5C3D2E;
+  --muted: #E6DDD0;
+  --muted-foreground: #7A6B5D;
+  --accent: #7A3B3E;
+  --accent-foreground: #F5F0E8;
+  --destructive: #9B3333;
+  --border: #D4C8B8;
+  --input: #D4C8B8;
+  --ring: #B8960C;
+  --chart-1: #7A3B3E;
+  --chart-2: #B8960C;
+  --chart-3: #5C3D2E;
+  --chart-4: #A89583;
+  --chart-5: #3A2F28;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-lora);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-abril);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Custom brand colors for Tailwind */
+  --color-cream: #F5F0E8;
+  --color-parchment: #EDE5D8;
+  --color-warm-brown: #5C3D2E;
+  --color-dark-linen: #3A2F28;
+  --color-muted-maroon: #7A3B3E;
+  --color-gold: #B8960C;
+  --color-gold-light: #D4B44A;
+  --color-soft-taupe: #A89583;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body, p, ul, ol, li, a, button, input, textarea, select {
+    font-family: 'Lora', serif;
+  }
+  h1, h2, h3 {
+    font-family: 'Abril Fatface', serif;
+  }
+  h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+  body {
+    @apply text-foreground;
+    background-color: #F5F0E8;
+    background-image: url('/new-fabric.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+    font-family: 'Lora', serif;
+  }
+  html {
+    scroll-behavior: smooth;
+    background-color: #F5F0E8;
+  }
+}
+
+/* ─── Per-Section Background: transparent so the fixed stick background is seamless ─── */
+.section-bg {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* ─── Fabric Texture Background ─── */
+.fabric-bg {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.fabric-overlay {
+  position: relative;
+}
+.fabric-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/new-fabric.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  opacity: 0.15; /* slightly more visible to ensure it shows up */
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Stitch / Embroidery Underline ─── */
+.stitch-underline {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 12px;
+}
+.stitch-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 L4 0 L8 4 L12 0 L16 4 L20 0 L24 4' stroke='%23B8960C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 24px 8px;
+}
+
+/* Variant: maroon stitch */
+.stitch-underline-maroon::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4 L4 0 L8 4 L12 0 L16 4 L20 0 L24 4' stroke='%237A3B3E' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Dashed stitch variant */
+.stitch-dashed::after {
+  height: 4px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='4' viewBox='0 0 16 4'%3E%3Cline x1='0' y1='2' x2='8' y2='2' stroke='%23B8960C' stroke-width='2' stroke-dasharray='4 3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 16px 4px;
+}
+
+/* ─── Touch Prompt Pulse ─── */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ─── Scroll Indicator Bounce ─── */
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+.scroll-bounce {
+  animation: scroll-bounce 2s ease-in-out infinite;
+}
+
+/* ─── Cloth texture overlay for reveal panels ─── */
+.cloth-panel {
+  background:
+    linear-gradient(135deg, rgba(92,61,46,0.03) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(92,61,46,0.03) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(92,61,46,0.03) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(92,61,46,0.03) 25%, transparent 25%);
+  background-size: 20px 20px;
+  background-position: 10px 0, 10px 0, 0 0, 0 0;
+}
+
+/* ─── Selection color ─── */
+::selection {
+  background-color: rgba(184, 150, 12, 0.25);
+  color: #3A2F28;
+}
+
+/* ─── Footer Marquee Continuous Loop ─── */
+@keyframes footer-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.footer-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: footer-marquee 28s linear infinite;
+}
+
+@media (hover: hover) {
+  .footer-marquee-container:hover .footer-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .footer-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    width: 100% !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .pulse-glow {
+    animation: none;
+  }
+  .scroll-bounce {
+    animation: none;
+  }
+}

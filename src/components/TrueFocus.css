@@ -1,0 +1,163 @@
+.focus-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+
+  width: 100%;
+  max-width: 100%;
+
+  /* Natural word gap — matches a normal space character visually */
+  column-gap: 0.22em;
+  row-gap: 0;
+
+  margin: 0;
+  padding: 0;
+
+  outline: none;
+  user-select: none;
+
+  color: var(--true-focus-text-color, #654333);
+  font-family: var(--true-focus-font-family, inherit);
+  font-size: var(--true-focus-font-size, inherit);
+  font-weight: var(--true-focus-font-weight, inherit);
+
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: center;
+}
+
+.focus-word {
+  position: relative;
+  display: inline-block;
+
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+
+  /* Allow natural wrapping on narrow screens */
+  white-space: normal;
+  word-break: keep-all;
+
+  cursor: default;
+
+  transition:
+    filter var(--true-focus-duration, 0.6s) ease,
+    opacity var(--true-focus-duration, 0.6s) ease;
+
+  outline: none;
+  user-select: none;
+  will-change: filter;
+}
+
+.focus-word.active {
+  filter: blur(0);
+  opacity: 1;
+}
+
+.focus-word:not(.active) {
+  opacity: 0.88;
+}
+
+.focus-frame {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  pointer-events: none;
+
+  box-sizing: border-box;
+
+  border: none;
+  border-radius: 2px;
+
+  z-index: 2;
+}
+
+.corner {
+  position: absolute;
+
+  width: 0.32em;
+  height: 0.32em;
+
+  min-width: 6px;
+  min-height: 6px;
+
+  border: 1.5px solid var(--true-focus-border-color, #8B302E);
+
+  filter: drop-shadow(
+    0 0 2px var(--true-focus-glow-color, rgba(139, 48, 46, 0.18))
+  );
+
+  border-radius: 1px;
+
+  transition: none;
+}
+
+.top-left {
+  top: -4px;
+  left: -4px;
+
+  border-right: none;
+  border-bottom: none;
+}
+
+.top-right {
+  top: -4px;
+  right: -4px;
+
+  border-left: none;
+  border-bottom: none;
+}
+
+.bottom-left {
+  bottom: -4px;
+  left: -4px;
+
+  border-right: none;
+  border-top: none;
+}
+
+.bottom-right {
+  bottom: -4px;
+  right: -4px;
+
+  border-left: none;
+  border-top: none;
+}
+
+/* Mobile: reduce corner bracket size slightly so it doesn't clip */
+@media (max-width: 640px) {
+  .focus-container {
+    column-gap: 0.18em;
+  }
+
+  .corner {
+    min-width: 5px;
+    min-height: 5px;
+    border-width: 1.2px;
+  }
+
+  .top-left  { top: -3px;    left: -3px; }
+  .top-right { top: -3px;   right: -3px; }
+  .bottom-left  { bottom: -3px; left: -3px; }
+  .bottom-right { bottom: -3px; right: -3px; }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .focus-word {
+    transition: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+
+  .focus-frame {
+    display: none;
+  }
+}
