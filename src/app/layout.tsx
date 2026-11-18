@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/sonner";
-import { Navigation } from "@/components/Navigation";
+import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -52,8 +52,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           aria-hidden="true"
         />
         
-        {/* Embroidered menu navigation */}
-        <Navigation />
+        {/* Pinned PillNav header */}
+        <SiteHeader />
         
         {children}
         <Toaster />

@@ -12,7 +12,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden section-bg"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden section-bg pt-14 sm:pt-16 pb-12"
       aria-label="Tanish — Home"
     >
 
@@ -30,13 +30,30 @@ export function HeroSection() {
       {/* ─── Main hero content (Protected Central Zone) ─── */}
       <div className="relative z-20 flex flex-col items-center text-center px-4 w-full mx-auto max-w-7xl">
 
-        {/* Established badge */}
+        {/* Circular Embroidered Brand Logo */}
         <motion.div
-          className="mb-2 sm:mb-3 flex items-center justify-center gap-3"
+          className="mb-5 sm:mb-6 md:mb-7 flex items-center justify-center"
           variants={fadeIn}
           initial="hidden"
           animate="visible"
-          transition={{ delay: 0.2 }}
+          transition={{ delay: 0.15, duration: 0.8 }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand-logo.png"
+            alt="Tanish Brand Emblem"
+            className="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 lg:w-48 lg:h-48 object-contain filter drop-shadow-[0_10px_24px_rgba(155,28,39,0.22)] transition-transform duration-300 hover:scale-105"
+            draggable={false}
+          />
+        </motion.div>
+
+        {/* Established badge */}
+        <motion.div
+          className="mb-3 sm:mb-4 flex items-center justify-center gap-3"
+          variants={fadeIn}
+          initial="hidden"
+          animate="visible"
+          transition={{ delay: 0.3 }}
         >
           <span className="block w-10 sm:w-14 h-px bg-[#9B1C27]/40" />
           <span
@@ -48,35 +65,18 @@ export function HeroSection() {
           <span className="block w-10 sm:w-14 h-px bg-[#9B1C27]/40" />
         </motion.div>
 
-        {/* Wordmark + Tagline — custom embroidery SVG header */}
+        {/* Wordmark + Tagline — custom embroidery header */}
         <motion.div
-          className="flex flex-col items-center justify-center w-full mb-1"
+          className="flex flex-col items-center justify-center w-full mb-6 sm:mb-8"
           variants={prefersReduced ? fadeIn : heroWordmark}
           initial="hidden"
           animate="visible"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/header.svg"
+            src="/header-cutout.png"
             alt="Tanish — Tailored for you"
-            className="w-full max-w-[560px] md:max-w-[700px] lg:max-w-[800px] h-auto mx-auto block"
-            draggable={false}
-          />
-        </motion.div>
-
-        {/* Divider — pinned embroidery ornament */}
-        <motion.div
-          className="flex items-center justify-center w-full mt-2 mb-6"
-          initial={{ opacity: 0, scaleX: 0.6 }}
-          animate={{ opacity: 1, scaleX: 1 }}
-          transition={{ delay: 1.1, duration: 0.9, ease: "easeOut" }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/hero-design-pinned.png"
-            alt=""
-            aria-hidden="true"
-            className="w-full max-w-[360px] md:max-w-[460px] lg:max-w-[520px] h-auto mx-auto block"
+            className="w-full max-w-[540px] sm:max-w-[620px] md:max-w-[720px] lg:max-w-[800px] h-auto mx-auto block filter drop-shadow-[0_8px_16px_rgba(58,47,40,0.12)]"
             draggable={false}
           />
         </motion.div>
@@ -87,7 +87,7 @@ export function HeroSection() {
           style={{ fontFamily: "var(--font-playfair)", fontStyle: "italic" }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.3, duration: 0.8, ease: "easeOut" }}
+          transition={{ delay: 1.1, duration: 0.8, ease: "easeOut" }}
         >
           &ldquo;Uniforms That Define Your Identity.&rdquo;
         </motion.h2>
@@ -97,7 +97,7 @@ export function HeroSection() {
           style={{ fontFamily: "var(--font-inter)" }}
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.5, duration: 0.8, ease: "easeOut" }}
+          transition={{ delay: 1.3, duration: 0.8, ease: "easeOut" }}
         >
           <p className="text-sm md:text-base font-semibold text-warm-brown tracking-wide">
             Custom Uniform Manufacturing for Schools, Corporates &amp; Organizations.
