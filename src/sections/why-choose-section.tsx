@@ -6,55 +6,8 @@ import { StitchHeading } from "@/components/stitch-heading";
 import TrueFocus from "@/components/TrueFocus";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { WhyChooseRevealed } from "@/sections/why-choose-revealed";
-import { staggerContainer, cardReveal } from "@/lib/animation-variants";
 import SpecularButton from "@/components/SpecularButton";
 import { useIsTouch, useNoWebGL2 } from "@/hooks/useIsTouch";
-
-const streams = [
-  {
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <path d="M8 12 L16 6 L24 12 L24 26 L8 26 Z" stroke="#7A3B3E" strokeWidth="1.4" fill="rgba(122,59,62,0.1)" />
-        <rect x="12" y="18" width="8" height="8" stroke="#7A3B3E" strokeWidth="1.2" fill="rgba(122,59,62,0.05)" />
-        <path d="M13 12 L15 12 M17 12 L19 12 M13 15 L15 15 M17 15 L19 15" stroke="#7A3B3E" strokeWidth="1" strokeLinecap="round" />
-      </svg>
-    ),
-    heading: "Schools & Education",
-    body: "Trusted by institutions for student uniforms across all grades.",
-  },
-  {
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <rect x="6" y="8" width="20" height="18" rx="2" stroke="#7A3B3E" strokeWidth="1.4" fill="rgba(122,59,62,0.1)" />
-        <path d="M11 8 L11 5 M16 8 L16 5 M21 8 L21 5" stroke="#7A3B3E" strokeWidth="1.2" strokeLinecap="round" />
-        <circle cx="16" cy="17" r="4" stroke="#7A3B3E" strokeWidth="1.2" fill="rgba(122,59,62,0.05)" />
-      </svg>
-    ),
-    heading: "Corporate & Offices",
-    body: "Professional attire for businesses and corporate environments.",
-  },
-  {
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <path d="M16 5 C9 5 5 9 5 16 C5 23 9 27 16 27 C23 27 27 23 27 16 C27 9 23 5 16 5Z" stroke="#7A3B3E" strokeWidth="1.4" fill="rgba(122,59,62,0.1)" />
-        <path d="M16 11 L16 16 L20 16" stroke="#7A3B3E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M11 20 L13 22 M21 20 L19 22" stroke="#7A3B3E" strokeWidth="1.2" strokeLinecap="round" />
-      </svg>
-    ),
-    heading: "Healthcare",
-    body: "Comfortable, durable scrubs and medical uniforms for hospitals and clinics.",
-  },
-  {
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <rect x="5" y="9" width="22" height="16" rx="2" stroke="#7A3B3E" strokeWidth="1.4" fill="rgba(122,59,62,0.1)" />
-        <path d="M10 14 L14 14 M18 14 L22 14 M10 18 L14 18 M18 18 L22 18 M10 22 L14 22 M18 22 L22 22" stroke="#7A3B3E" strokeWidth="1.2" strokeLinecap="round" />
-      </svg>
-    ),
-    heading: "Industrial & Service",
-    body: "Heavy-duty workwear for factories, workshops, hotels, and more.",
-  },
-];
 
 /**
  * PAGE 2 — "Sector Overview" front page.
@@ -98,10 +51,10 @@ export function WhyChooseSection() {
   return (
     <div id="streams" className="relative w-full">
       {/* ── Page 2 Content (Main Flow) ── */}
-      <div className="py-20 md:py-28 px-6 section-bg">
+      <div className="pt-16 sm:pt-20 md:pt-24 pb-8 sm:pb-10 md:pb-12 px-6 section-bg">
         <div className="max-w-6xl mx-auto relative z-10">
           {/* Section header */}
-          <ScrollReveal className="text-center mb-16">
+          <ScrollReveal className="text-center mb-10 sm:mb-12 md:mb-14">
             <div className="flex items-center justify-center gap-4 mb-6">
               <span className="block w-12 h-px bg-gold/50" />
               <span
@@ -126,50 +79,35 @@ export function WhyChooseSection() {
             </StitchHeading>
           </ScrollReveal>
 
-          {/* Streams grid */}
-          <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-          >
-            {streams.map((stream, i) => (
-              <motion.div
-                key={i}
-                variants={cardReveal}
-                className="flex flex-col items-start gap-4 rounded-xl p-6 border transition-shadow hover:shadow-md"
-                style={{
-                  background: "rgba(255,255,255,0.55)",
-                  borderColor: "rgba(184,150,12,0.2)",
-                }}
-              >
-                <div
-                  className="w-12 h-12 rounded-lg flex items-center justify-center"
-                  style={{ background: "rgba(122,59,62,0.08)" }}
-                >
-                  {stream.icon}
-                </div>
-                <div>
-                  <h3
-                    className="text-base font-semibold text-warm-brown mb-2"
-                    style={{ fontFamily: "var(--font-playfair)" }}
-                  >
-                    {stream.heading}
-                  </h3>
-                  <p
-                    className="text-sm text-warm-brown/60 leading-relaxed"
-                    style={{ fontFamily: "var(--font-inter)" }}
-                  >
-                    {stream.body}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+          {/* Highlight messaging block replacing old 4 stream cards */}
+          <ScrollReveal className="my-8 md:my-12 flex flex-col items-center justify-center text-center px-4 max-w-4xl mx-auto">
+            <h3
+              className="text-dark-linen font-normal tracking-tight text-center mb-6"
+              style={{
+                fontFamily: "var(--font-playfair)",
+                fontSize: "clamp(28px, 4vw, 56px)",
+                lineHeight: 1.2,
+                color: "#7A3B3E",
+              }}
+            >
+              Different Industries. One Trusted Uniform Partner.
+            </h3>
+            <p
+              className="mx-auto leading-relaxed text-center"
+              style={{
+                fontFamily: "var(--font-inter)",
+                fontSize: "clamp(16px, 1.6vw, 22px)",
+                lineHeight: 1.7,
+                maxWidth: "720px",
+                color: "rgba(92, 61, 46, 0.78)",
+              }}
+            >
+              Every industry has its own requirements. We create uniforms tailored to the people, purpose, and personality of your organization.
+            </p>
+          </ScrollReveal>
 
           {/* Explore button */}
-          <ScrollReveal className="mt-12 flex justify-center" style={{ padding: "24px" }}>
+          <ScrollReveal className="mt-8 sm:mt-9 md:mt-10 flex justify-center">
             <SpecularButton
               size="lg"
               radius={9999}

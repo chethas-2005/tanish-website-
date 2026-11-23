@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import GooeyNav from './GooeyNav';
 import './PillNav.css';
 
 const THEMES = {
@@ -836,26 +837,32 @@ const PillNav = ({
 
       {collapsed && panelShown && (
         <div ref={panelRef} id={panelId} className={[PANEL, SURFACE].join(' ')}>
-          <ul className={MENU}>
-            {items.map((item, index) => (
-              <li key={`${item.label}-${index}`}>
-                {link(
-                  item,
-                  {
-                    className: ROW,
-                    'aria-current': index === activeIndex ? 'page' : undefined,
-                    tabIndex: open ? undefined : -1,
-                    onClick: event => {
-                      choose(item, index, event);
-                      setOpen(false);
-                      onMenuToggle?.(false);
-                    }
-                  },
-                  face(item)
-                )}
-              </li>
-            ))}
-          </ul>
+          <GooeyNav
+            items={items}
+            activeIndex={activeIndex >= 0 ? activeIndex : undefined}
+            linkComponent={LinkComponent}
+            onChange={(index, item) => {
+              // Delay choice / close so gooey droplet animation plays
+              setTimeout(() => {
+                choose(item, index);
+                setOpen(false);
+                onMenuToggle?.(false);
+              }, 400);
+            }}
+            theme={theme}
+            size="md"
+            frame={false}
+            particleCount={15}
+            spread={56}
+            animationTime={600}
+            timeVariance={300}
+            gooeyness={0.5}
+            wobble={0.5}
+            hoverEffect={true}
+            color="#ffffff"
+            activeTextColor="#121016"
+            className="pill-nav__gooey"
+          />
           <span className={RIM} />
         </div>
       )}

@@ -403,6 +403,61 @@
   list-style: none;
 }
 
+/* Scoped GooeyNav overrides inside pill-nav panel */
+.pill-nav__panel .pill-nav__gooey {
+  width: 100%;
+  display: block;
+}
+
+.pill-nav__panel .pill-nav__gooey .gooey-nav__stage {
+  width: 100%;
+}
+
+.pill-nav__panel .pill-nav__gooey .gooey-nav__list {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 2px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pill-nav__panel .pill-nav__gooey .gooey-nav__item {
+  width: 100%;
+  display: flex;
+}
+
+.pill-nav__panel .pill-nav__gooey .gooey-nav__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: calc(var(--pn-h) + 2px);
+  padding: 0 16px;
+  border: 0;
+  border-radius: 18px;
+  box-sizing: border-box;
+  background: none;
+  color: var(--pn-strong);
+  font-family: inherit;
+  font-size: calc(var(--pn-font) + 1px);
+  line-height: 1;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.pill-nav__panel .pill-nav__gooey .gooey-nav__list--active .gooey-nav__link {
+  color: var(--gn-active-ink, #121016);
+  font-weight: 600;
+}
+
 .pill-nav__row {
   display: flex;
   align-items: center;

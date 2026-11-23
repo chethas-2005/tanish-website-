@@ -9,8 +9,7 @@ import { ContactSection } from "@/sections/contact-section";
  *   PAGE 1: Hero (Landing)
  *   PAGE 2: Sector Overview (Front Cloth / Cover)
  *     └─> Cloth / Thread Tearing Reveal ──> PAGE 5: Detailed Sectors (Hidden Layer Behind Page 2)
- *   PAGE 3: Process Overview (Front Cloth / Cover)
- *     └─> Cloth / Thread Tearing Reveal ──> PAGE 6: Detailed Process (Hidden Layer Behind Page 3)
+ *   PAGE 3: Process Overview
  *   PAGE 4: Contact & Front-Level Content
  */
 export default function Home() {

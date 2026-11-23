@@ -38,6 +38,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
           rel="stylesheet"
         />
+        {/* Preload hero decorative ornaments */}
+        <link rel="preload" as="image" href="/hero-ornament-left.webp" type="image/webp" />
+        <link rel="preload" as="image" href="/hero-ornament-right.webp" type="image/webp" />
       </head>
       <body className="min-h-full flex flex-col relative text-foreground">
         {/* Fixed stick-form background: uniform and stationary across all views */}

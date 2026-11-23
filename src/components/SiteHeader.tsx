@@ -10,7 +10,7 @@ export function SiteHeader() {
   const [activeHref, setActiveHref] = useState("/");
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
 
-  const HIDE_MENU_ROUTES = ["/sectors", "/process", "/detailed-sectors", "/detailed-process"];
+  const HIDE_MENU_ROUTES = ["/sectors", "/detailed-sectors"];
 
   useEffect(() => {
     const updateActiveFromHashOrPath = () => {
@@ -27,18 +27,17 @@ export function SiteHeader() {
     return () => window.removeEventListener("hashchange", updateActiveFromHashOrPath);
   }, [pathname]);
 
-  // Check for Page 5 (#sectors-detailed) and Page 6 (#process-detailed)
+  // Check for Page 5 (#sectors-detailed)
   useEffect(() => {
     const checkOverlays = () => {
       const page5 = document.getElementById("sectors-detailed");
-      const page6 = document.getElementById("process-detailed");
-      const isOpen = Boolean(page5 || page6);
+      const isOpen = Boolean(page5);
       setIsOverlayOpen(isOpen);
     };
 
     checkOverlays();
 
-    // Observe DOM mutations to immediately detect when Page 5 or Page 6 overlays mount/unmount
+    // Observe DOM mutations to immediately detect when Page 5 overlay mounts/unmounts
     const observer = new MutationObserver(checkOverlays);
     observer.observe(document.body, { childList: true, subtree: true });
 
