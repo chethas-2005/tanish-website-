@@ -22,6 +22,9 @@ const contactInfo = [
     ),
     label: "Address",
     value: "9, Ambrose Street, Kavundampalayam,\nCoimbatore – 641030, Tamil Nadu",
+    href: "https://www.google.com/maps/dir/?api=1&destination=Tanish+Uniforms+9+Ambrose+Street+Kavundampalayam+Coimbatore+641030+Tamil+Nadu&travelmode=driving",
+    ariaLabel: "Get directions to Tanish on Google Maps",
+    title: "Get directions to Tanish on Google Maps",
   },
   {
     icon: (
@@ -387,13 +390,17 @@ Message: ${formData.message}`;
                   {info.href ? (
                     <a
                       href={info.href}
-                      className="flex items-start gap-3 sm:gap-3.5 group cursor-pointer no-underline text-inherit"
+                      target={info.href.startsWith("http") ? "_blank" : undefined}
+                      rel={info.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      aria-label={info.ariaLabel}
+                      title={info.title}
+                      className="flex items-start gap-3 sm:gap-3.5 group cursor-pointer no-underline text-inherit min-h-[44px] py-1"
                       style={{ textDecoration: "none", color: "inherit" }}
                     >
                       {content}
                     </a>
                   ) : (
-                    <div className="flex items-start gap-3 sm:gap-3.5">
+                    <div className="flex items-start gap-3 sm:gap-3.5 min-h-[44px] py-1">
                       {content}
                     </div>
                   )}
