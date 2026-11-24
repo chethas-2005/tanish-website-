@@ -414,9 +414,9 @@ Message: ${formData.message}`;
         </div>
       </div>
 
-      {/* Footer strip: brand text marquee animation */}
+      {/* Footer strip: brand text marquee animation (visible only on phone, hidden on desktop / tablet) */}
       <ScrollReveal
-        className="mt-3 lg:mt-2 pt-2.5 pb-1 border-t overflow-hidden footer-marquee-container flex-shrink-0"
+        className="block sm:hidden mt-3 pt-2.5 pb-1 border-t overflow-hidden footer-marquee-container flex-shrink-0"
         style={{ borderColor: "rgba(155,28,39,0.3)", fontFamily: "var(--font-inter)" }}
       >
         <div className="footer-marquee-track text-xs sm:text-xs">
