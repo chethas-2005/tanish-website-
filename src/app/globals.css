@@ -365,6 +365,20 @@
   text-transform: capitalize !important;
 }
 
+/* ─── Small Section Labels in Pinyon Script ─── */
+.label-who-we-serve,
+.label-how-we-work,
+.label-get-in-touch {
+  font-family: var(--font-pinyon), "Pinyon Script", "Snell Roundhand", cursive !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.3rem, 1.6vw, 1.8rem) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  line-height: 1.2 !important;
+  display: inline-block !important;
+}
+
+
 
 
 

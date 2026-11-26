@@ -85,11 +85,17 @@ export function OurProcessSection() {
         <div className="max-w-6xl mx-auto relative z-10">
           {/* Section header */}
           <ScrollReveal className="text-center mb-16">
-            <div className="flex items-center justify-center gap-4 mb-6">
+            <div className="flex items-center justify-center gap-4 mb-4 sm:mb-5">
               <span className="block w-12 h-px bg-warm-brown/30" />
               <span
-                className="text-xs tracking-[0.3em] uppercase text-soft-taupe"
-                style={{ fontFamily: "var(--font-inter)" }}
+                className="label-how-we-work text-soft-taupe"
+                style={{
+                  fontFamily: 'var(--font-pinyon), "Pinyon Script", "Snell Roundhand", cursive',
+                  fontWeight: 400,
+                  fontSize: 'clamp(1.3rem, 1.6vw, 1.8rem)',
+                  letterSpacing: '0',
+                  textTransform: 'none',
+                }}
               >
                 How We Work
               </span>

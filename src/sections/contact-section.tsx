@@ -137,11 +137,17 @@ Message: ${formData.message}`;
       <div className="relative z-10 max-w-6xl mx-auto w-full flex-1 flex flex-col justify-center">
         {/* Section header */}
         <ScrollReveal className="text-center mb-5 lg:mb-5">
-          <div className="flex items-center justify-center gap-3 mb-1.5 lg:mb-2">
+          <div className="flex items-center justify-center gap-3.5 mb-1.5 lg:mb-2">
             <span className="block w-10 h-px bg-gold/50" />
             <span
-              className="text-xs font-semibold tracking-[0.3em] uppercase text-warm-brown"
-              style={{ fontFamily: "var(--font-inter)" }}
+              className="label-get-in-touch text-warm-brown"
+              style={{
+                fontFamily: 'var(--font-pinyon), "Pinyon Script", "Snell Roundhand", cursive',
+                fontWeight: 400,
+                fontSize: 'clamp(1.3rem, 1.6vw, 1.8rem)',
+                letterSpacing: '0',
+                textTransform: 'none',
+              }}
             >
               Get in Touch
             </span>
