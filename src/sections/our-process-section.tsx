@@ -167,6 +167,12 @@ export function OurProcessSection() {
                   </p>
                   <h3
                     className="process-step-title text-warm-brown mb-2"
+                    style={{
+                      fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif',
+                      fontWeight: 600,
+                      fontSize: "clamp(1.25rem, 1.45vw, 1.65rem)",
+                      lineHeight: 1.25,
+                    }}
                   >
                     {step.title}
                   </h3>
