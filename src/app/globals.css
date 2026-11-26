@@ -282,3 +282,12 @@
   font-size: clamp(1.85rem, 3.8vw, 2.75rem) !important;
   line-height: 1.2 !important;
 }
+
+/* ─── Specific Process Step Titles in Cormorant Garamond ─── */
+.process-step-title {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: clamp(1.25rem, 1.45vw, 1.65rem) !important;
+  line-height: 1.25 !important;
+}
+

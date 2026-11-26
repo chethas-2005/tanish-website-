@@ -166,8 +166,7 @@ export function OurProcessSection() {
                     {step.stepLabel || `STEP ${step.number}`}
                   </p>
                   <h3
-                    className="text-base font-semibold text-warm-brown mb-2"
-                    style={{ fontFamily: "var(--font-playfair)" }}
+                    className="process-step-title text-warm-brown mb-2"
                   >
                     {step.title}
                   </h3>
