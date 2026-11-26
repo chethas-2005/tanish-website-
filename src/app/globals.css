@@ -411,6 +411,27 @@
   line-height: 1.65 !important;
 }
 
+.label-sector-coverage {
+  font-family: var(--font-pinyon), "Pinyon Script", "Snell Roundhand", cursive !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.3rem, 1.6vw, 1.8rem) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  line-height: 1.2 !important;
+  display: inline-block !important;
+}
+
+.label-exclusive-heritage {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: clamp(0.95rem, 1.1vw, 1.1rem) !important;
+  letter-spacing: 0.3em !important;
+  text-transform: uppercase !important;
+  line-height: 1.2 !important;
+  display: inline-block !important;
+}
+
+
 
 
 

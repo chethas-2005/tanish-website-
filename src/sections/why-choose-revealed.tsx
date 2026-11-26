@@ -259,11 +259,17 @@ export function WhyChooseRevealed() {
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <ScrollReveal className="text-center mb-16">
-          <div className="flex items-center justify-center gap-4 mb-6">
+          <div className="flex items-center justify-center gap-4 mb-4 sm:mb-5">
             <span className="block w-16 h-px bg-gold/50" />
             <span
-              className="text-xs tracking-[0.3em] uppercase text-warm-brown font-semibold"
-              style={{ fontFamily: "var(--font-inter)" }}
+              className="label-sector-coverage text-warm-brown"
+              style={{
+                fontFamily: 'var(--font-pinyon), "Pinyon Script", "Snell Roundhand", cursive',
+                fontWeight: 400,
+                fontSize: 'clamp(1.3rem, 1.6vw, 1.8rem)',
+                letterSpacing: '0',
+                textTransform: 'none',
+              }}
             >
               Complete Sector Coverage
             </span>

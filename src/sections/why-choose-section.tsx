@@ -198,8 +198,14 @@ export function WhyChooseSection() {
               <div className="flex items-center gap-3">
                 <span className="block w-8 sm:w-12 h-px bg-gold/50" />
                 <span
-                  className="text-xs tracking-[0.3em] uppercase font-semibold text-warm-brown"
-                  style={{ fontFamily: "var(--font-inter)" }}
+                  className="label-exclusive-heritage text-warm-brown"
+                  style={{
+                    fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif',
+                    fontWeight: 600,
+                    fontSize: 'clamp(0.95rem, 1.1vw, 1.1rem)',
+                    letterSpacing: '0.3em',
+                    textTransform: 'uppercase',
+                  }}
                 >
                   Exclusive Heritage
                 </span>

@@ -404,8 +404,15 @@ export function ClothReveal({
         <div className="pt-2 sm:pt-4 pb-2 flex items-center justify-center gap-3 select-none pointer-events-none">
           <span className="block w-10 sm:w-16 h-px" style={{ background: "rgba(212,180,74,0.38)" }} />
           <span
-            className="text-xs tracking-[0.38em] uppercase font-semibold"
-            style={{ fontFamily: "var(--font-inter)", color: "rgba(212,180,74,0.75)" }}
+            className="label-exclusive-heritage"
+            style={{
+              fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif',
+              fontWeight: 600,
+              fontSize: 'clamp(0.95rem, 1.1vw, 1.1rem)',
+              letterSpacing: '0.3em',
+              textTransform: 'uppercase',
+              color: "rgba(212,180,74,0.75)",
+            }}
           >
             Exclusive Heritage
           </span>
