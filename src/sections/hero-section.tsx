@@ -186,8 +186,14 @@ export function HeroSection() {
 
         {/* Hero headline & Subheading */}
         <motion.h2
-          className="hero-quote text-dark-linen text-xl md:text-2xl lg:text-3xl font-light leading-relaxed max-w-2xl mb-4"
-          style={{ fontFamily: "var(--font-playfair)", fontStyle: "italic" }}
+          className="hero-quote text-dark-linen leading-relaxed max-w-2xl mb-4"
+          style={{
+            fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif',
+            fontStyle: "italic",
+            fontWeight: 500,
+            fontSize: "clamp(1.5rem, 2.6vw, 2.4rem)",
+            lineHeight: 1.35,
+          }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.1, duration: 0.8, ease: "easeOut" }}
@@ -197,15 +203,30 @@ export function HeroSection() {
 
         <motion.div
           className="hero-body-wrap text-dark-linen/90 max-w-2xl mx-auto space-y-2 text-center"
-          style={{ fontFamily: "var(--font-inter)" }}
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.3, duration: 0.8, ease: "easeOut" }}
         >
-          <p className="hero-body-title text-sm md:text-base font-semibold text-warm-brown tracking-wide">
+          <p
+            className="hero-subtitle text-warm-brown tracking-wide"
+            style={{
+              fontFamily: 'var(--font-montserrat), "Montserrat", Arial, sans-serif',
+              fontWeight: 500,
+              fontSize: "clamp(0.8rem, 1.1vw, 1rem)",
+              lineHeight: 1.65,
+            }}
+          >
             Custom Uniform Manufacturing for Schools, Corporates &amp; Organizations.
           </p>
-          <p className="hero-body-desc text-sm md:text-base font-medium text-dark-linen/95 leading-relaxed">
+          <p
+            className="hero-description text-dark-linen/95 leading-relaxed"
+            style={{
+              fontFamily: 'var(--font-montserrat), "Montserrat", Arial, sans-serif',
+              fontWeight: 400,
+              fontSize: "clamp(0.8rem, 1.05vw, 0.95rem)",
+              lineHeight: 1.65,
+            }}
+          >
             Every organization has an identity. We help you wear it with confidence.
           </p>
         </motion.div>
