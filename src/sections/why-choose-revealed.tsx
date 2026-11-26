@@ -270,8 +270,7 @@ export function WhyChooseRevealed() {
             <span className="block w-16 h-px bg-gold/50" />
           </div>
           <h2
-            className="text-4xl md:text-5xl font-bold text-dark-linen leading-tight mb-5"
-            style={{ fontFamily: "var(--font-playfair)" }}
+            className="sector-page-heading font-medium text-dark-linen leading-tight mb-5"
           >
             <span className="stitch-underline stitch-underline-maroon">
               <TrueFocus
@@ -283,12 +282,20 @@ export function WhyChooseRevealed() {
                 glowColor="rgba(139, 48, 46, 0.14)"
                 animationDuration={0.6}
                 pauseBetweenAnimations={1.5}
+                fontFamily='var(--font-cormorant), "Cormorant Garamond", Georgia, serif'
+                fontWeight={500}
+                fontSize="inherit"
               />
             </span>
           </h2>
           <p
-            className="text-warm-brown/80 text-base md:text-lg max-w-3xl mx-auto leading-relaxed"
-            style={{ fontFamily: "var(--font-inter)" }}
+            className="sector-page-text text-warm-brown/85 max-w-3xl mx-auto leading-relaxed"
+            style={{
+              fontFamily: 'var(--font-montserrat), "Montserrat", Arial, sans-serif',
+              fontWeight: 400,
+              fontSize: 'clamp(0.85rem, 1vw, 1rem)',
+              lineHeight: 1.65,
+            }}
           >
             For over 55 years, Tanish has proudly served diverse organizations across Tamil Nadu — 
             delivering uniforms that balance durability, comfort, and professional appearance.
@@ -372,8 +379,13 @@ export function WhyChooseRevealed() {
                       >
                         <CardItem
                           translateZ="50"
-                          className="text-lg font-semibold text-warm-brown mb-1.5 leading-tight group-hover/card:text-muted-maroon transition-colors duration-300 w-full"
-                          style={{ fontFamily: "var(--font-playfair)" }}
+                          className="sector-name text-warm-brown mb-1.5 leading-tight group-hover/card:text-muted-maroon transition-colors duration-300 w-full"
+                          style={{
+                            fontFamily: 'var(--font-montserrat), "Montserrat", Arial, sans-serif',
+                            fontWeight: 500,
+                            fontSize: 'clamp(0.85rem, 1.05vw, 1rem)',
+                            lineHeight: 1.35,
+                          }}
                         >
                           {sector.title}
                         </CardItem>
@@ -410,8 +422,13 @@ export function WhyChooseRevealed() {
         {/* Bottom statement */}
         <ScrollReveal className="mt-16 text-center">
           <p
-            className="text-base md:text-lg font-medium text-warm-brown/85 max-w-2xl mx-auto leading-relaxed"
-            style={{ fontFamily: "var(--font-inter)" }}
+            className="sector-page-text font-medium text-warm-brown/85 max-w-2xl mx-auto leading-relaxed"
+            style={{
+              fontFamily: 'var(--font-montserrat), "Montserrat", Arial, sans-serif',
+              fontWeight: 400,
+              fontSize: 'clamp(0.85rem, 1vw, 1rem)',
+              lineHeight: 1.65,
+            }}
           >
             Trusted by organizations across Tamil Nadu for over 55 years — 
             delivering quality uniforms tailored to every sector&apos;s unique needs.
