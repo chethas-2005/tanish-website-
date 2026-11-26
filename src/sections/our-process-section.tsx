@@ -95,7 +95,7 @@ export function OurProcessSection() {
               </span>
               <span className="block w-12 h-px bg-warm-brown/30" />
             </div>
-            <StitchHeading as="h2" size="lg" center>
+            <StitchHeading as="h2" size="lg" center className="process-heading">
               <TrueFocus
                 sentence="Our Process"
                 separator=" "
@@ -105,6 +105,9 @@ export function OurProcessSection() {
                 glowColor="rgba(184, 149, 40, 0.14)"
                 animationDuration={0.6}
                 pauseBetweenAnimations={1.5}
+                fontFamily='var(--font-cormorant), "Cormorant Garamond", Georgia, serif'
+                fontWeight={500}
+                fontSize="inherit"
               />
             </StitchHeading>
             <p

@@ -149,8 +149,7 @@ Message: ${formData.message}`;
           </div>
 
           <h2
-            className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-dark-linen leading-tight mb-1.5 lg:mb-2"
-            style={{ fontFamily: "var(--font-playfair)", fontSize: "clamp(24px, 3vw, 36px)" }}
+            className="contact-heading font-medium text-dark-linen leading-tight mb-1.5 lg:mb-2"
           >
             <span className="stitch-underline stitch-underline-maroon">
               <TrueFocus
@@ -162,6 +161,8 @@ Message: ${formData.message}`;
                 glowColor="rgba(139, 48, 46, 0.14)"
                 animationDuration={0.6}
                 pauseBetweenAnimations={1.5}
+                fontFamily='var(--font-cormorant), "Cormorant Garamond", Georgia, serif'
+                fontWeight={500}
                 fontSize="inherit"
               />
             </span>

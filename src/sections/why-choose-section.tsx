@@ -65,7 +65,7 @@ export function WhyChooseSection() {
               </span>
               <span className="block w-12 h-px bg-gold/50" />
             </div>
-            <StitchHeading as="h2" size="lg" center variant="maroon">
+            <StitchHeading as="h2" size="lg" center variant="maroon" className="sector-heading">
               <TrueFocus
                 sentence="Uniforms for Every Sector"
                 separator=" "
@@ -75,6 +75,9 @@ export function WhyChooseSection() {
                 glowColor="rgba(139, 48, 46, 0.14)"
                 animationDuration={0.6}
                 pauseBetweenAnimations={1.5}
+                fontFamily='var(--font-cormorant), "Cormorant Garamond", Georgia, serif'
+                fontWeight={500}
+                fontSize="inherit"
               />
             </StitchHeading>
           </ScrollReveal>

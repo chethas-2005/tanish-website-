@@ -20,6 +20,7 @@
   --font-abril: 'Abril Fatface', serif;
   --font-playfair: 'Playfair Display', serif;
   --font-lora: 'Lora', serif;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
 
   /* shadcn overrides — warm heritage theme */
   --background: #F5F0E8;
@@ -261,4 +262,23 @@
   .scroll-bounce {
     animation: none;
   }
+}
+
+/* ─── Specific Section Headings in Cormorant Garamond ─── */
+.sector-heading,
+.process-heading,
+.contact-heading {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 500 !important;
+}
+
+.sector-heading,
+.process-heading {
+  font-size: clamp(2rem, 4.5vw, 3.5rem) !important;
+  line-height: 1.15 !important;
+}
+
+.contact-heading {
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem) !important;
+  line-height: 1.2 !important;
 }
