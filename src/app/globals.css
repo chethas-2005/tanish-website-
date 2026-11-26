@@ -21,6 +21,7 @@
   --font-playfair: 'Playfair Display', serif;
   --font-lora: 'Lora', serif;
   --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-montserrat: 'Montserrat', Arial, sans-serif;
 
   /* shadcn overrides — warm heritage theme */
   --background: #F5F0E8;
@@ -290,4 +291,35 @@
   font-size: clamp(1.25rem, 1.45vw, 1.65rem) !important;
   line-height: 1.25 !important;
 }
+
+/* ─── Specific Texts in Montserrat ─── */
+.sector-subtitle {
+  font-family: var(--font-montserrat), "Montserrat", Arial, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: clamp(24px, 3.5vw, 48px) !important;
+  line-height: 1.25 !important;
+}
+
+.sector-intro {
+  font-family: var(--font-montserrat), "Montserrat", Arial, sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(0.9rem, 1.3vw, 1.15rem) !important;
+  line-height: 1.65 !important;
+}
+
+.process-step-desc {
+  font-family: var(--font-montserrat), "Montserrat", Arial, sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(0.75rem, 0.85vw, 0.82rem) !important;
+  line-height: 1.6 !important;
+}
+
+.contact-address,
+.contact-hours {
+  font-family: var(--font-montserrat), "Montserrat", Arial, sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(0.75rem, 0.9vw, 0.85rem) !important;
+  line-height: 1.55 !important;
+}
+
 

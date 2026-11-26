@@ -177,8 +177,12 @@ export function OurProcessSection() {
                     {step.title}
                   </h3>
                   <p
-                    className="text-xs text-warm-brown/65 leading-relaxed mt-auto"
-                    style={{ fontFamily: "var(--font-inter)" }}
+                    className="process-step-desc text-xs text-warm-brown/65 leading-relaxed mt-auto"
+                    style={{
+                      fontFamily: 'var(--font-montserrat), "Montserrat", Arial, sans-serif',
+                      fontWeight: 400,
+                      lineHeight: 1.6,
+                    }}
                   >
                     {step.body}
                   </p>

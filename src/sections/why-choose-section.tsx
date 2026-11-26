@@ -85,22 +85,24 @@ export function WhyChooseSection() {
           {/* Highlight messaging block replacing old 4 stream cards */}
           <ScrollReveal className="my-8 md:my-12 flex flex-col items-center justify-center text-center px-4 max-w-4xl mx-auto">
             <h3
-              className="text-dark-linen font-normal tracking-tight text-center mb-6"
+              className="sector-subtitle text-dark-linen text-center mb-6"
               style={{
-                fontFamily: "var(--font-playfair)",
-                fontSize: "clamp(28px, 4vw, 56px)",
-                lineHeight: 1.2,
+                fontFamily: 'var(--font-montserrat), "Montserrat", Arial, sans-serif',
+                fontWeight: 500,
+                fontSize: "clamp(24px, 3.5vw, 48px)",
+                lineHeight: 1.25,
                 color: "#7A3B3E",
               }}
             >
               Different Industries. One Trusted Uniform Partner.
             </h3>
             <p
-              className="mx-auto leading-relaxed text-center"
+              className="sector-intro mx-auto leading-relaxed text-center"
               style={{
-                fontFamily: "var(--font-inter)",
-                fontSize: "clamp(16px, 1.6vw, 22px)",
-                lineHeight: 1.7,
+                fontFamily: 'var(--font-montserrat), "Montserrat", Arial, sans-serif',
+                fontWeight: 400,
+                fontSize: "clamp(0.9rem, 1.3vw, 1.15rem)",
+                lineHeight: 1.65,
                 maxWidth: "720px",
                 color: "rgba(92, 61, 46, 0.78)",
               }}

@@ -374,8 +374,23 @@ Message: ${formData.message}`;
                       {info.label}
                     </p>
                     <p
-                      className="text-xs sm:text-sm text-dark-linen leading-snug font-normal whitespace-pre-line group-hover:text-warm-brown transition-colors duration-200 no-underline"
-                      style={{ fontFamily: "var(--font-inter)" }}
+                      className={`text-xs sm:text-sm text-dark-linen leading-snug font-normal whitespace-pre-line group-hover:text-warm-brown transition-colors duration-200 no-underline ${
+                        info.label === "Address"
+                          ? "contact-address"
+                          : info.label === "Working Hours"
+                          ? "contact-hours"
+                          : ""
+                      }`}
+                      style={{
+                        fontFamily:
+                          info.label === "Address" || info.label === "Working Hours"
+                            ? 'var(--font-montserrat), "Montserrat", Arial, sans-serif'
+                            : "var(--font-inter)",
+                        fontWeight:
+                          info.label === "Address" || info.label === "Working Hours" ? 400 : undefined,
+                        lineHeight:
+                          info.label === "Address" || info.label === "Working Hours" ? 1.55 : undefined,
+                      }}
                     >
                       {info.value}
                     </p>
