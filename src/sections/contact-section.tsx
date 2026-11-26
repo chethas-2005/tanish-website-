@@ -201,8 +201,13 @@ Message: ${formData.message}`;
                 <div className="space-y-1">
                   <label
                     htmlFor="contact-name"
-                    className="block text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-dark-linen/90"
-                    style={{ fontFamily: "var(--font-inter)" }}
+                    className="form-label block tracking-wider uppercase text-dark-linen/90"
+                    style={{
+                      fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif',
+                      fontWeight: 600,
+                      fontSize: 'clamp(0.92rem, 1.1vw, 1.1rem)',
+                      letterSpacing: '0.05em',
+                    }}
                   >
                     Your Name
                   </label>
@@ -223,8 +228,13 @@ Message: ${formData.message}`;
                 <div className="space-y-1">
                   <label
                     htmlFor="contact-organisation"
-                    className="block text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-dark-linen/90"
-                    style={{ fontFamily: "var(--font-inter)" }}
+                    className="form-label block tracking-wider uppercase text-dark-linen/90"
+                    style={{
+                      fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif',
+                      fontWeight: 600,
+                      fontSize: 'clamp(0.92rem, 1.1vw, 1.1rem)',
+                      letterSpacing: '0.05em',
+                    }}
                   >
                     Organisation
                   </label>
@@ -247,8 +257,13 @@ Message: ${formData.message}`;
                 <div className="space-y-1">
                   <label
                     htmlFor="contact-phone"
-                    className="block text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-dark-linen/90"
-                    style={{ fontFamily: "var(--font-inter)" }}
+                    className="form-label block tracking-wider uppercase text-dark-linen/90"
+                    style={{
+                      fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif',
+                      fontWeight: 600,
+                      fontSize: 'clamp(0.92rem, 1.1vw, 1.1rem)',
+                      letterSpacing: '0.05em',
+                    }}
                   >
                     Phone Number
                   </label>
@@ -269,8 +284,13 @@ Message: ${formData.message}`;
                 <div className="space-y-1">
                   <label
                     htmlFor="contact-service"
-                    className="block text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-dark-linen/90"
-                    style={{ fontFamily: "var(--font-inter)" }}
+                    className="form-label block tracking-wider uppercase text-dark-linen/90"
+                    style={{
+                      fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif',
+                      fontWeight: 600,
+                      fontSize: 'clamp(0.92rem, 1.1vw, 1.1rem)',
+                      letterSpacing: '0.05em',
+                    }}
                   >
                     Service Needed
                   </label>
@@ -292,8 +312,13 @@ Message: ${formData.message}`;
               <div className="space-y-1">
                 <label
                   htmlFor="contact-message"
-                  className="block text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-dark-linen/90"
-                  style={{ fontFamily: "var(--font-inter)" }}
+                  className="form-label block tracking-wider uppercase text-dark-linen/90"
+                  style={{
+                    fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif',
+                    fontWeight: 600,
+                    fontSize: 'clamp(0.92rem, 1.1vw, 1.1rem)',
+                    letterSpacing: '0.05em',
+                  }}
                 >
                   Message
                 </label>
@@ -379,8 +404,13 @@ Message: ${formData.message}`;
                   </div>
                   <div>
                     <p
-                      className="text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-warm-brown mb-0.5"
-                      style={{ fontFamily: "var(--font-inter)" }}
+                      className="contact-info-label uppercase text-warm-brown mb-0.5"
+                      style={{
+                        fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif',
+                        fontWeight: 600,
+                        fontSize: 'clamp(0.92rem, 1.1vw, 1.1rem)',
+                        letterSpacing: '0.05em',
+                      }}
                     >
                       {info.label}
                     </p>

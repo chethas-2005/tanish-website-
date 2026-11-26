@@ -378,6 +378,18 @@
   display: inline-block !important;
 }
 
+/* ─── Contact Form & Info Labels in Cormorant Garamond ─── */
+.form-label,
+.contact-info-label {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: clamp(0.92rem, 1.1vw, 1.1rem) !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  line-height: 1.2 !important;
+}
+
+
 
 
 
