@@ -322,4 +322,13 @@
   line-height: 1.55 !important;
 }
 
+.process-intro,
+.contact-intro {
+  font-family: var(--font-montserrat), "Montserrat", Arial, sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(0.85rem, 1.05vw, 1rem) !important;
+  line-height: 1.65 !important;
+}
+
+
 

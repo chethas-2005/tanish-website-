@@ -111,8 +111,13 @@ export function OurProcessSection() {
               />
             </StitchHeading>
             <p
-              className="mt-6 text-warm-brown/65 text-base md:text-lg max-w-2xl mx-auto leading-relaxed"
-              style={{ fontFamily: "var(--font-inter)" }}
+              className="process-intro mt-6 text-warm-brown/75 max-w-2xl mx-auto leading-relaxed"
+              style={{
+                fontFamily: 'var(--font-montserrat), "Montserrat", Arial, sans-serif',
+                fontWeight: 400,
+                fontSize: "clamp(0.85rem, 1.05vw, 1rem)",
+                lineHeight: 1.65,
+              }}
             >
               Five carefully considered stages — from first conversation to final delivery.
               Transparent, thorough, and proven over 55 years.

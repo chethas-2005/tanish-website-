@@ -168,8 +168,13 @@ Message: ${formData.message}`;
             </span>
           </h2>
           <p
-            className="text-dark-linen/85 text-xs sm:text-sm lg:text-[14px] max-w-xl mx-auto leading-relaxed"
-            style={{ fontFamily: "var(--font-inter)" }}
+            className="contact-intro text-dark-linen/85 max-w-xl mx-auto leading-relaxed"
+            style={{
+              fontFamily: 'var(--font-montserrat), "Montserrat", Arial, sans-serif',
+              fontWeight: 400,
+              fontSize: "clamp(0.85rem, 0.95vw, 0.95rem)",
+              lineHeight: 1.65,
+            }}
           >
             Ready to dress your team in Tanish quality? Share your requirements
             and we&rsquo;ll respond within one business day.
