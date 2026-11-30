@@ -354,14 +354,14 @@
   line-height: 1.65 !important;
 }
 
-/* ─── Navigation Menu Items in Pinyon Script ─── */
+/* ─── Navigation Menu Items in Cormorant Garamond ─── */
 .nav-link,
 .pill-nav__panel .pill-nav__gooey .gooey-nav__link,
 .pill-nav__row {
-  font-family: var(--font-pinyon), "Pinyon Script", "Snell Roundhand", cursive !important;
-  font-weight: 400 !important;
-  font-size: clamp(1.3rem, 1.6vw, 1.6rem) !important;
-  letter-spacing: 0 !important;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: clamp(1.1rem, 1.25vw, 1.25rem) !important;
+  letter-spacing: 0.75px !important;
   text-transform: capitalize !important;
 }
 

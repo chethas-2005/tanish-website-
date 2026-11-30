@@ -67,6 +67,8 @@ const contactInfo = [
  */
 export function ContactSection() {
   const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const isTouch = useIsTouch();
   const noWebGL2 = useNoWebGL2();
   const [formData, setFormData] = useState({
@@ -79,45 +81,53 @@ export function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (!formData.name || !formData.phone || !formData.message) {
-      toast.error("Please fill in all required fields (Name, Phone, Message).");
+
+    // Basic validation
+    if (!formData.name.trim()) {
+      toast.error("Please enter your name.");
       return;
     }
-    
+    if (!formData.message.trim()) {
+      toast.error("Please enter a message.");
+      return;
+    }
+    if (formData.phone.trim() && !/^[+\d\s\-().]{7,20}$/.test(formData.phone.trim())) {
+      toast.error("Please enter a valid phone number.");
+      return;
+    }
+
     setLoading(true);
+    setSubmitError(false);
+
     try {
-      const response = await fetch('/api/inquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+      const payload = {
+        access_key: "89fa63ad-e761-4248-a2ac-e9fbb9d95b3b",
+        subject: "New Uniform Enquiry from Tanish Website",
+        from_name: "Tanish Website",
+        "Your Name": formData.name,
+        "Organisation": formData.organisation || "N/A",
+        "Phone": formData.phone || "N/A",
+        "Service Needed": formData.service_needed || "N/A",
+        "Message": formData.message,
+        botcheck: "",
+      };
+
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
       });
-      
+
       const data = await response.json();
-      
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to submit inquiry');
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Submission failed");
       }
-      
-      toast.success("Inquiry submitted successfully! Redirecting to WhatsApp...");
-      
-      const whatsappMessage = `Hello Tanish Uniforms,
 
-Name: ${formData.name}
-Organisation: ${formData.organisation || 'N/A'}
-Service Needed: ${formData.service_needed || 'N/A'}
-
-Message: ${formData.message}`;
-
-      const whatsappUrl = `https://wa.me/919092942226?text=${encodeURIComponent(whatsappMessage)}`;
-      
-      setTimeout(() => {
-        window.open(whatsappUrl, '_blank');
-        setFormData({ name: "", organisation: "", phone: "", service_needed: "", message: "" });
-      }, 1500);
-      
-    } catch (err: any) {
-      toast.error(err.message || "An error occurred. Please try again.");
+      setSubmitted(true);
+      setFormData({ name: "", organisation: "", phone: "", service_needed: "", message: "" });
+    } catch {
+      setSubmitError(true);
     } finally {
       setLoading(false);
     }
@@ -192,11 +202,37 @@ Message: ${formData.message}`;
 
           {/* ─── Contact Form ─── */}
           <ScrollReveal className="lg:col-span-7">
+            {submitted ? (
+              <div
+                className="flex flex-col items-start justify-center gap-3 py-8 px-6 rounded-xl border border-gold/30"
+                style={{ background: "rgba(255,255,255,0.7)" }}
+              >
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <circle cx="18" cy="18" r="17" stroke="#B8960C" strokeWidth="1.5" fill="rgba(184,150,12,0.1)" />
+                  <path d="M11 18.5l5 5 9-10" stroke="#B8960C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <p
+                  className="text-dark-linen leading-relaxed"
+                  style={{ fontFamily: "var(--font-inter)", fontSize: "0.95rem" }}
+                >
+                  Thank you! We have received your enquiry and will respond within one business day.
+                </p>
+                <button
+                  onClick={() => setSubmitted(false)}
+                  className="text-xs text-warm-brown underline underline-offset-2 cursor-pointer mt-1"
+                  style={{ fontFamily: "var(--font-inter)" }}
+                >
+                  Send another enquiry
+                </button>
+              </div>
+            ) : (
             <form
               className="space-y-3.5 lg:space-y-3.5"
               onSubmit={handleSubmit}
               aria-label="Contact form"
             >
+              {/* Honeypot anti-spam field */}
+              <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} tabIndex={-1} aria-hidden="true" readOnly />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                 <div className="space-y-1">
                   <label
@@ -348,6 +384,15 @@ Message: ${formData.message}`;
                 ))}
               </div>
 
+              {submitError && (
+                <p
+                  className="text-xs text-red-700 leading-relaxed"
+                  style={{ fontFamily: "var(--font-inter)" }}
+                >
+                  Something went wrong. Please call us or try again.
+                </p>
+              )}
+
               <SpecularButton
                 type="submit"
                 disabled={loading}
@@ -383,6 +428,7 @@ Message: ${formData.message}`;
                 {loading ? "Sending..." : "Request a Quote"}
               </SpecularButton>
             </form>
+            )}
           </ScrollReveal>
 
           {/* ─── Contact Info ─── */}

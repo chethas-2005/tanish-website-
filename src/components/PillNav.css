@@ -442,12 +442,12 @@
   box-sizing: border-box;
   background: none;
   color: var(--pn-strong);
-  font-family: var(--font-pinyon), 'Pinyon Script', 'Snell Roundhand', cursive;
-  font-size: clamp(1.3rem, 1.6vw, 1.6rem);
-  letter-spacing: 0;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.1rem, 1.25vw, 1.25rem);
+  letter-spacing: 0.75px;
   text-transform: capitalize;
   line-height: 1;
-  font-weight: 400;
+  font-weight: 600;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -457,11 +457,11 @@
 
 .pill-nav__panel .pill-nav__gooey .gooey-nav__list--active .gooey-nav__link {
   color: var(--gn-active-ink, #121016);
-  font-family: var(--font-pinyon), 'Pinyon Script', 'Snell Roundhand', cursive;
-  font-size: clamp(1.3rem, 1.6vw, 1.6rem);
-  letter-spacing: 0;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.1rem, 1.25vw, 1.25rem);
+  letter-spacing: 0.75px;
   text-transform: capitalize;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .pill-nav__row {
@@ -477,12 +477,12 @@
   box-sizing: border-box;
   background: none;
   color: var(--pn-strong);
-  font-family: var(--font-pinyon), 'Pinyon Script', 'Snell Roundhand', cursive;
-  font-size: clamp(1.3rem, 1.6vw, 1.6rem);
-  letter-spacing: 0;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.1rem, 1.25vw, 1.25rem);
+  letter-spacing: 0.75px;
   text-transform: capitalize;
   line-height: 1;
-  font-weight: 400;
+  font-weight: 600;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
