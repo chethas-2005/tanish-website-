@@ -136,7 +136,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative min-h-screen lg:h-screen lg:min-h-[100dvh] lg:max-h-[100dvh] flex flex-col justify-between py-12 md:py-16 lg:py-6 px-6 sm:px-8 lg:px-12 overflow-hidden section-bg"
+      className="relative min-h-screen lg:min-h-[100dvh] flex flex-col justify-between py-12 md:py-16 lg:py-6 px-6 sm:px-8 lg:px-12 overflow-x-hidden section-bg"
       aria-label="Contact Tanish"
     >
 
@@ -517,10 +517,10 @@ export function ContactSection() {
         </div>
       </div>
 
-      {/* Footer strip: brand text marquee animation (visible only on phone, hidden on desktop / tablet) */}
-      <ScrollReveal
-        className="block sm:hidden mt-3 pt-2.5 pb-1 border-t overflow-hidden footer-marquee-container flex-shrink-0"
-        style={{ borderColor: "rgba(155,28,39,0.3)", fontFamily: "var(--font-inter)" }}
+      {/* Footer strip: brand text marquee animation (visible on all screen sizes) */}
+      <div
+        className="relative z-10 block mt-3 pt-2.5 pb-1 border-t overflow-hidden footer-marquee-container flex-shrink-0"
+        style={{ borderColor: "rgba(155,28,39,0.45)", fontFamily: "var(--font-inter)" }}
       >
         <div className="footer-marquee-track text-xs sm:text-xs">
           {/* Primary Track Item */}
@@ -529,19 +529,19 @@ export function ContactSection() {
               className="text-base font-black text-[#9B1C27] tracking-wide"
               style={{ fontFamily: "var(--font-playfair)", fontStyle: "italic" }}
             >
-              Tanish Uniforms
+              Tanish Uniform
             </span>
-            <span className="text-[#9B1C27] font-black text-sm opacity-70">·</span>
+            <span className="text-[#9B1C27] font-black text-sm">·</span>
             <span className="font-extrabold text-[#9B1C27] text-xs tracking-wide">
               Uniform Manufacturing &amp; Custom Stitching
             </span>
-            <span className="text-[#9B1C27] font-black text-sm opacity-70">·</span>
+            <span className="text-[#9B1C27] font-black text-sm">·</span>
             <span className="font-bold text-[#9B1C27] text-xs tracking-wide">
               Established 1969 · Coimbatore, Tamil Nadu
             </span>
-            <span className="text-[#9B1C27] font-black text-sm opacity-70">·</span>
+            <span className="text-[#9B1C27] font-black text-sm">·</span>
             <span className="text-[#9B1C27] font-extrabold text-xs tracking-wider">
-              &copy; {new Date().getFullYear()} Tanish Uniforms. All rights reserved.
+              &copy; {new Date().getFullYear()} Tanish Uniform. All rights reserved.
             </span>
           </div>
 
@@ -554,23 +554,23 @@ export function ContactSection() {
               className="text-base font-black text-[#9B1C27] tracking-wide"
               style={{ fontFamily: "var(--font-playfair)", fontStyle: "italic" }}
             >
-              Tanish Uniforms
+              Tanish Uniform
             </span>
-            <span className="text-[#9B1C27] font-black text-sm opacity-70">·</span>
+            <span className="text-[#9B1C27] font-black text-sm">·</span>
             <span className="font-extrabold text-[#9B1C27] text-xs tracking-wide">
               Uniform Manufacturing &amp; Custom Stitching
             </span>
-            <span className="text-[#9B1C27] font-black text-sm opacity-70">·</span>
+            <span className="text-[#9B1C27] font-black text-sm">·</span>
             <span className="font-bold text-[#9B1C27] text-xs tracking-wide">
               Established 1969 · Coimbatore, Tamil Nadu
             </span>
-            <span className="text-[#9B1C27] font-black text-sm opacity-70">·</span>
+            <span className="text-[#9B1C27] font-black text-sm">·</span>
             <span className="text-[#9B1C27] font-extrabold text-xs tracking-wider">
-              &copy; {new Date().getFullYear()} Tanish Uniforms. All rights reserved.
+              &copy; {new Date().getFullYear()} Tanish Uniform. All rights reserved.
             </span>
           </div>
         </div>
-      </ScrollReveal>
+      </div>
     </section>
   );
 }
