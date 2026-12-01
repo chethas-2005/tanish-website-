@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import { ScrollIndicator } from "@/components/scroll-indicator";
 import { usePreferReducedMotion } from "@/lib/use-reduced-motion";
@@ -168,16 +169,16 @@ export function HeroSection() {
 
           {/* New Embroidered Script Tagline "Tailored for You" */}
           <div className="hero-tagline-wrap mt-2.5 sm:mt-3 md:mt-3.5 flex justify-center w-full">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/tagline-script.webp"
+            <Image
+              src="/tailored-for-you.png"
               alt="Tailored for You"
-              width={1011}
-              height={219}
+              width={1024}
+              height={341}
+              priority
               className="hero-tagline-img w-[62vw] max-w-[185px] sm:max-w-[340px] md:max-w-[420px] lg:max-w-[470px] h-auto block filter drop-shadow-[0_4px_12px_rgba(155,28,39,0.15)]"
               style={{
                 width: "clamp(150px, 28vw, 470px)",
-                aspectRatio: "1011 / 219",
+                aspectRatio: "1024 / 341",
               }}
               draggable={false}
             />

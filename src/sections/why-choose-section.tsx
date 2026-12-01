@@ -58,7 +58,7 @@ export function WhyChooseSection() {
             <div className="flex items-center justify-center gap-4 mb-4 sm:mb-5">
               <span className="block w-12 h-px bg-gold/50" />
               <span
-                className="label-who-we-serve text-soft-taupe"
+                className="label-who-we-serve text-warm-brown"
                 style={{
                   fontFamily: 'var(--font-pinyon), "Pinyon Script", "Snell Roundhand", cursive',
                   fontWeight: 400,
@@ -103,14 +103,13 @@ export function WhyChooseSection() {
               Different Industries. One Trusted Uniform Partner.
             </h3>
             <p
-              className="sector-intro mx-auto leading-relaxed text-center"
+              className="sector-intro mx-auto leading-relaxed text-center text-dark-linen/85"
               style={{
                 fontFamily: 'var(--font-montserrat), "Montserrat", Arial, sans-serif',
                 fontWeight: 400,
                 fontSize: "clamp(0.9rem, 1.3vw, 1.15rem)",
                 lineHeight: 1.65,
                 maxWidth: "720px",
-                color: "rgba(92, 61, 46, 0.78)",
               }}
             >
               Every industry has its own requirements. We create uniforms tailored to the people, purpose, and personality of your organization.

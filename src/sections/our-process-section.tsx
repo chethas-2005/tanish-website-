@@ -86,9 +86,9 @@ export function OurProcessSection() {
           {/* Section header */}
           <ScrollReveal className="text-center mb-16">
             <div className="flex items-center justify-center gap-4 mb-4 sm:mb-5">
-              <span className="block w-12 h-px bg-warm-brown/30" />
+              <span className="block w-12 h-px bg-gold/50" />
               <span
-                className="label-how-we-work text-soft-taupe"
+                className="label-how-we-work text-warm-brown"
                 style={{
                   fontFamily: 'var(--font-pinyon), "Pinyon Script", "Snell Roundhand", cursive',
                   fontWeight: 400,
@@ -99,7 +99,7 @@ export function OurProcessSection() {
               >
                 How We Work
               </span>
-              <span className="block w-12 h-px bg-warm-brown/30" />
+              <span className="block w-12 h-px bg-gold/50" />
             </div>
             <StitchHeading as="h2" size="lg" center className="process-heading">
               <TrueFocus
@@ -117,7 +117,7 @@ export function OurProcessSection() {
               />
             </StitchHeading>
             <p
-              className="process-intro mt-6 text-warm-brown/75 max-w-2xl mx-auto leading-relaxed"
+              className="process-intro mt-6 text-dark-linen/85 max-w-2xl mx-auto leading-relaxed"
               style={{
                 fontFamily: 'var(--font-montserrat), "Montserrat", Arial, sans-serif',
                 fontWeight: 400,
@@ -144,7 +144,7 @@ export function OurProcessSection() {
                 variants={cardReveal}
                 className="flex flex-col gap-3 rounded-xl p-5 border relative overflow-hidden group"
                 style={{
-                  background: "rgba(255,255,255,0.55)",
+                  background: "rgba(255, 255, 255, 0.7)",
                   borderColor: "rgba(92,61,46,0.15)",
                 }}
               >
@@ -177,7 +177,7 @@ export function OurProcessSection() {
                     {step.stepLabel || `STEP ${step.number}`}
                   </p>
                   <h3
-                    className="process-step-title text-warm-brown mb-2"
+                    className="process-step-title text-dark-linen mb-2"
                     style={{
                       fontFamily: 'var(--font-cormorant), "Cormorant Garamond", Georgia, serif',
                       fontWeight: 600,
@@ -188,7 +188,7 @@ export function OurProcessSection() {
                     {step.title}
                   </h3>
                   <p
-                    className="process-step-desc text-xs text-warm-brown/65 leading-relaxed mt-auto"
+                    className="process-step-desc text-xs text-dark-linen/85 leading-relaxed mt-auto"
                     style={{
                       fontFamily: 'var(--font-montserrat), "Montserrat", Arial, sans-serif',
                       fontWeight: 400,
