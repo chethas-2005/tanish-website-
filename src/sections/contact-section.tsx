@@ -125,6 +125,10 @@ export function ContactSection() {
       }
 
       setSubmitted(true);
+      (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead", {
+        event_category: "contact",
+        event_label: "Quote Request Form",
+      });
       setFormData({ name: "", organisation: "", phone: "", service_needed: "", message: "" });
     } catch {
       setSubmitError(true);
@@ -497,6 +501,14 @@ export function ContactSection() {
                       rel={info.href.startsWith("http") ? "noopener noreferrer" : undefined}
                       aria-label={info.ariaLabel}
                       title={info.title}
+                      onClick={() => {
+                        if (info.href?.startsWith("tel:")) {
+                          (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.("event", "phone_click", {
+                            event_category: "contact",
+                            event_label: "+91 90929 42226",
+                          });
+                        }
+                      }}
                       className="flex items-start gap-3 sm:gap-3.5 group cursor-pointer no-underline text-inherit min-h-[44px] py-1"
                       style={{ textDecoration: "none", color: "inherit" }}
                     >
@@ -516,6 +528,17 @@ export function ContactSection() {
           </motion.div>
         </div>
       </div>
+
+      {/* Quick internal SEO links */}
+      <nav
+        aria-label="Explore uniform pages"
+        className="relative z-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-4 mb-1 text-xs text-warm-brown"
+      >
+        <a href="/school-uniforms" className="hover:underline underline-offset-4">School Uniforms</a>
+        <a href="/corporate-uniforms" className="hover:underline underline-offset-4">Corporate Uniforms</a>
+        <a href="/about" className="hover:underline underline-offset-4">About Us</a>
+        <a href="/contact" className="hover:underline underline-offset-4">Contact</a>
+      </nav>
 
       {/* Footer strip: brand text marquee animation (visible on all screen sizes) */}
       <div

@@ -1,0 +1,23 @@
+[[redirects]]
+  from = "https://www.tanishuniform.com/*"
+  to = "https://tanishuniform.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.tanishuniform.com/*"
+  to = "https://tanishuniform.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://tanishuniform.netlify.app/*"
+  to = "https://tanishuniform.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://tanishuniform.netlify.app/*"
+  to = "https://tanishuniform.com/:splat"
+  status = 301
+  force = true

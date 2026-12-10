@@ -202,6 +202,21 @@ export function HeroSection() {
           &ldquo;Uniforms That Define Your Identity.&rdquo;
         </motion.h2>
 
+        <motion.h1
+          className="hero-subtitle text-warm-brown tracking-wide mb-2"
+          style={{
+            fontFamily: 'var(--font-montserrat), "Montserrat", Arial, sans-serif',
+            fontWeight: 500,
+            fontSize: "clamp(0.85rem, 1.15vw, 1.05rem)",
+            lineHeight: 1.5,
+          }}
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.2, duration: 0.8, ease: "easeOut" }}
+        >
+          Custom Uniform Manufacturer in Coimbatore
+        </motion.h1>
+
         <motion.div
           className="hero-body-wrap text-dark-linen/90 max-w-2xl mx-auto space-y-2 text-center"
           initial={{ opacity: 0, y: 15 }}
